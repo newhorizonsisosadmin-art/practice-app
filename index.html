@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex">
+<title>New Horizons - Practice Assistant</title><meta name="theme-color" content="#0f4c5c"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%230f4c5c'/><path d='M8 40a24 24 0 0 1 48 0z' fill='%23f29b4b'/><path d='M6 44h52M14 51h36' stroke='%23bfe3e0' stroke-width='4' stroke-linecap='round'/></svg>">
+<style>
+:root{--ink:#17252b;--soft:#5b6b72;--brand:#0f4c5c;--brand2:#1d7a8a;--sun:#f29b4b;--bg:#f4f7f6;--card:#fff;--line:#d9e3e1;--good:#1f7a4a;--bad:#b3261e;--warn:#9a6700}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif;font-size:22px;line-height:1.45;margin:0;background:var(--bg);color:var(--ink)}
+h1{font-size:38px;line-height:1.15;margin:8px 0 18px;color:var(--brand);letter-spacing:-.5px}h2{font-size:27px;margin:30px 0 10px;color:var(--brand)}a{color:var(--brand2)}
+header{background:linear-gradient(180deg,#0f4c5c,#0c3d4a);padding:0 18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:10px 16px 10px 0;margin-right:6px;border-right:1px solid rgba(255,255,255,.2)}
+.brand b{display:block;font-size:24px;letter-spacing:.2px;line-height:1.1}.brand small{display:block;font-size:14px;opacity:.8;letter-spacing:1.5px;text-transform:uppercase}
+header nav{display:flex;gap:2px;flex-wrap:nowrap;flex:1 1 auto;min-width:0}.more{white-space:nowrap}header nav a{white-space:nowrap}
+header nav a,.more summary{color:#e9f4f3;text-decoration:none;font-size:20px;font-weight:600;padding:14px 12px;border-radius:10px;display:inline-block;cursor:pointer;list-style:none}
+header nav a:hover,.more summary:hover{background:rgba(255,255,255,.12)}header nav a.on{background:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 -4px 0 var(--sun);border-radius:10px 10px 0 0}
+.more{position:relative}.more summary::-webkit-details-marker{display:none}.more>div{position:absolute;right:0;top:100%;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);min-width:260px;padding:8px;z-index:9}
+.more>div a{display:block;color:var(--ink);font-size:21px;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:600}.more>div a:hover{background:#eaf3f2}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto}.tools button{margin:0;padding:6px 12px;font-size:19px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:8px;font-weight:600}
+.pill{font-size:17px;color:#d7f2e4;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:99px;white-space:nowrap}.pill.err{background:#b3261e;color:#fff}.pill:before{content:"\25CF";color:#6be39a;margin-right:8px}.pill.err:before{color:#fff}
+main{padding:26px 24px 50px;max-width:1080px;margin:0 auto}
+.btn,button{font-size:21px;font-weight:600;padding:13px 22px;margin:6px 8px 6px 0;border:2px solid var(--brand2);background:#fff;border-radius:12px;cursor:pointer;color:var(--brand);display:inline-block;text-decoration:none;font-family:inherit;transition:all .12s;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.btn:hover,button:hover{background:#e6f3f2;transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,76,92,.15)}
+.go{background:var(--brand);color:#fff;border-color:var(--brand)}.go:hover{background:#0c3d4a;color:#fff}.stop{border-color:#d9a09b;color:var(--bad);background:#fff}.stop:hover{background:#fdecea}
+input,select,textarea{font-size:21px;padding:11px 14px;margin:6px 0;max-width:100%;font-family:inherit;border:2px solid #b9cbc9;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 4px rgba(29,122,138,.2)}textarea{width:100%;height:200px}
+table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+td,th{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;text-align:left}th{background:#eaf3f2;color:var(--brand);font-size:18px;text-transform:uppercase;letter-spacing:.6px}tr:last-child td{border-bottom:0}
+.msg{background:#fff8e6;border:1px solid #ecd28a;border-left:6px solid var(--sun);padding:14px 18px;margin:12px 0;border-radius:12px}.bad{background:#fdecea;border-color:#efb5b0;border-left-color:var(--bad)}.good{background:#e7f6ed;border-color:#b5dec5;border-left-color:var(--good)}
+.card{background:var(--card);border:1px solid var(--line);padding:18px 20px;margin:14px 0;border-radius:16px;box-shadow:0 2px 8px rgba(15,76,92,.07)}
+.cal td{height:96px;width:14%;background:#fff}.warn{color:var(--bad);font-weight:700}.note{font-size:17px;color:var(--soft)}.big{font-size:34px;font-weight:700}
+details summary{cursor:pointer}.adv{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 20px}.adv>summary{font-size:21px;font-weight:600;color:var(--soft);padding:14px 0}
+.hero{display:flex;gap:20px;align-items:center;padding:26px 28px;border-radius:20px;background:linear-gradient(135deg,#e7f6ed,#f0faf5);border:1px solid #b5dec5}
+.hero.warnbox{background:linear-gradient(135deg,#fff8e6,#fffdf5);border-color:#ecd28a}.hero.errbox{background:linear-gradient(135deg,#fdecea,#fff7f6);border-color:#efb5b0}
+.hero .ic{font-size:54px;line-height:1}.hero h2{margin:0 0 4px;font-size:30px}.hero p{margin:0}
+.chip{display:inline-block;padding:3px 12px;border-radius:99px;font-size:17px;font-weight:700;background:#e8eef0;color:#34505a}
+.s-Completed{background:#dcf3e5;color:#15633a}.s-Arrived,.s-Inprogress{background:#d7ecf7;color:#0b5a82}.s-Canceled,.s-Noshow{background:#fbe0dd;color:#9c2a21}.s-Tentative,.s-Backup{background:#fdf0d0;color:#7a5200}.s-Confirmed{background:#e3ecf9;color:#25498a}
+.auth{max-width:620px;margin:50px auto}.auth .logo{text-align:center;margin-bottom:6px}.auth h1{text-align:center}.auth form.main{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 28px;box-shadow:0 8px 30px rgba(15,76,92,.12)}
+.auth .name{text-align:center;color:var(--brand);font-size:30px;font-weight:700;margin-top:6px}.auth .tag{text-align:center;color:var(--soft);font-size:18px;margin-bottom:22px}
+.foot{margin-top:40px;font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:1180px){header nav{flex-wrap:wrap}}
+@media(max-width:760px){body{font-size:20px}main{padding:16px 14px}.brand{border:0;padding-right:8px}header nav a,.more summary{padding:10px 11px;font-size:19px}.tools{width:100%;justify-content:flex-end;padding-bottom:8px}}
+@media print{header,.noprint,.tools{display:none}body{font-size:16px;background:#fff}.card{box-shadow:none}}
+</style></head><body><div id="app"></div>
+<script>
+'use strict';
+/* Practice Assistant. One file. No servers, no AI, nothing is sent anywhere.
+   Data lives encrypted in this browser only. SYNTHETIC DATA ONLY until approved and professionally reviewed. */
+
+// ================= helpers =================
+const te=new TextEncoder(), td=new TextDecoder();
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>new Date(s.slice(0,10)+'T'+(s.length>10?s.slice(11,16):'00:00'));
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>ymd(new Date());
+const hhmm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const mins=t=>+t.slice(0,2)*60+ +t.slice(3,5);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=c=>(c<0?'-':'')+'$'+Math.floor(Math.abs(c)/100)+'.'+pad(Math.abs(c)%100);
+const dollars=s=>{const v=Math.round(parseFloat(String(s).replace(/[$,]/g,''))*100);if(!isFinite(v))throw new Error('bad number');return v};
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const prettyDay=s=>{const d=pd(s);return DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()};
+
+// ================= data and rules (same rules as the tested desktop version) =================
+const ACTIVE=['Tentative','Confirmed','Backup','Arrived','In progress'];
+const STATUSES=[...ACTIVE,'Completed','Canceled','No-show','Rescheduled'];
+const MAXSLOT=4, COLMIN=15;
+let S=null;
+const newState=()=>({v:1,next:1,settings:{default_rate_cents:5000},patients:[],appts:[],collaterals:[],invoices:[],lines:[],payments:[],audit:[],lastBackup:null,changes:0});
+const nid=()=>S.next++;
+const log=(action,ref,old)=>S.audit.push({id:nid(),ts:new Date().toISOString().slice(0,19),action,ref,old:old??null,undone:0});
+const P=id=>S.patients.find(p=>p.id===id), A=id=>S.appts.find(a=>a.id===id);
+const pn=id=>P(id)?P(id).name:'?';
+const invoiced=aid=>S.lines.some(l=>l.appt_id===aid);
+const slotPeople=start=>S.appts.filter(a=>a.start===start&&ACTIVE.includes(a.status)).length;
+
+function addAppt(pid,start,minutes,mode,role){
+  if(slotPeople(start)>=MAXSLOT) return {id:null,msg:'BLOCKED: this time already has 4 patients (the most allowed).'};
+  let msg='';
+  if(role==='Primary'){const s=pd(start).getTime(),e=s+minutes*60000;
+    for(const r of S.appts) if(r.role==='Primary'&&ACTIVE.includes(r.status)&&r.start.slice(0,10)===start.slice(0,10)){
+      const rs=pd(r.start).getTime(),re=rs+r.minutes*60000; if(s<re&&rs<e){msg='WARNING: this overlaps another main appointment (not marked as a backup). Please check.';break}}}
+  const a={id:nid(),patient_id:pid,start,minutes,mode,status:role==='Backup'?'Backup':'Tentative',role,told:0,tele_offered:0};
+  S.appts.push(a); log('add appt',a.id); return {id:a.id,msg};
+}
+function setStatus(id,st){
+  if(!STATUSES.includes(st)) return 'Unknown status.'; const a=A(id); if(!a) return 'Appointment not found.';
+  if(invoiced(id)&&st!=='Completed') return 'BLOCKED: this visit is already on an invoice. Remove it from the invoice first.';
+  log('status',id,a.status); a.status=st; return '';
+}
+function setMode(id,mode){const a=A(id);log('mode',id,a.mode);a.mode=mode}   // same row => never a second charge
+function moveAppt(id,ns){if(invoiced(id))return 'BLOCKED: already on an invoice.';const a=A(id);log('move',id,a.start);a.start=ns;return ''}
+function undoLast(){
+  const r=[...S.audit].reverse().find(x=>!x.undone&&['status','mode','move'].includes(x.action)); if(!r) return 'Nothing to undo.';
+  if(r.action==='status'&&invoiced(r.ref)) return 'BLOCKED: already on an invoice.';
+  const a=A(r.ref); a[{status:'status',mode:'mode',move:'start'}[r.action]]=r.old; r.undone=1; return 'Undone.';
+}
+function addRecurring(pid,start,minutes,mode,role,every,count){
+  let made=0;const notes=[];const base=pd(start);
+  for(let i=0;i<Math.max(1,Math.min(count,60));i++){const d=addDays(base,every*i);const when=ymd(d)+' '+start.slice(11,16);
+    const r=addAppt(pid,when,minutes,mode,role); if(r.id)made++; if(r.msg)notes.push(when.slice(0,10)+': '+r.msg)}
+  return {made,notes};
+}
+const markTold=(id,v)=>{A(id).told=v;log('told',id)};
+const teleOffered=id=>{A(id).tele_offered=1;log('tele offered',id)};
+function activateBackup(id){const a=A(id);log('status',id,a.status);a.role='Primary';a.status='Confirmed'}
+function freeWindows(day,open='06:00',close='21:00',minLen=30){
+  const busy=S.appts.filter(a=>a.role==='Primary'&&a.start.slice(0,10)===day&&[...ACTIVE,'Completed'].includes(a.status))
+    .map(a=>[mins(a.start.slice(11)),mins(a.start.slice(11))+a.minutes]).sort((x,y)=>x[0]-y[0]);
+  let cur=mins(open);const end=mins(close),out=[];
+  for(const [s,e] of busy){if(s-cur>=minLen)out.push([hhmm(cur),hhmm(s)]);cur=Math.max(cur,e)}
+  if(end-cur>=minLen)out.push([hhmm(cur),hhmm(end)]); return out;
+}
+const withName=a=>({...a,name:pn(a.patient_id)});
+const byTime=(x,y)=>x.start<y.start?-1:x.start>y.start?1:(x.role===y.role?0:x.role==='Primary'?-1:1);
+function sundayView(day,now='00:00'){
+  const rows=S.appts.filter(a=>a.start.slice(0,10)===day).sort(byTime).map(withName);
+  const v={current:rows.filter(r=>r.status==='In progress'),arrived:rows.filter(r=>r.status==='Arrived'),
+    upcoming:rows.filter(r=>r.role==='Primary'&&['Tentative','Confirmed'].includes(r.status)&&r.start.slice(11)>=now),
+    backups:rows.filter(r=>r.role==='Backup'&&ACTIVE.includes(r.status)),free:freeWindows(day),suggestions:[]};
+  const seen=new Set(rows.filter(r=>r.status==='Completed').map(r=>r.patient_id));
+  v.awaiting_tele=rows.filter(r=>['Canceled','No-show'].includes(r.status)&&!r.tele_offered&&!seen.has(r.patient_id));
+  v.awaiting_resched=rows.filter(r=>r.status==='Canceled'&&!S.appts.some(a=>a.patient_id===r.patient_id&&a.start>r.start&&ACTIVE.includes(a.status)));
+  for(const r of rows){ if(r.role!=='Primary')continue;
+    const same=rows.filter(b=>b.start===r.start&&b.role==='Backup'&&ACTIVE.includes(b.status)); if(!same.length)continue;
+    const names=same.map(b=>b.name).join(', ');
+    if(['No-show','Canceled'].includes(r.status)) v.suggestions.push(`${r.name} did not come at ${r.start.slice(11)}. You could offer them teletherapy, or activate a backup: ${names}.`);
+    else if(['Arrived','In progress','Completed'].includes(r.status)){const w=v.free.slice(0,3).map(x=>x[0]+'-'+x[1]).join('; ')||'none today';
+      v.suggestions.push(`${r.name} is here for ${r.start.slice(11)}. Backups still waiting: ${names}. Open times today: ${w}.`)}}
+  return v;
+}
+// billing
+const rateFor=pid=>{const p=P(pid);return p&&p.rate_cents!=null?p.rate_cents:S.settings.default_rate_cents};
+function collateralState(kind,m){
+  if(kind==='Reading')return 'Not billable (reading alone)'; if(+m<=COLMIN)return 'Not billable (15 minutes or less)';
+  if(kind==='Reading and writing')return 'NEEDS YOUR REVIEW (mixed time)'; return 'Billable once you approve';
+}
+function addCollateral(pid,date,kind,minutes,charge){const c={id:nid(),patient_id:pid,date,kind,minutes:+minutes,approved:0,charge_cents:charge??null};S.collaterals.push(c);log('add collateral',c.id);return {id:c.id,state:collateralState(kind,minutes)}}
+function approveCollateral(id){const c=S.collaterals.find(x=>x.id===id);if(collateralState(c.kind,c.minutes).startsWith('Not billable'))return 'This does not meet the billing rule, so it cannot be approved.';c.approved=1;log('approve collateral',id);return ''}
+function generateInvoice(pid,period){
+  let inv=S.invoices.find(i=>i.patient_id===pid&&i.period===period&&!i.approved); const add=[];
+  for(const a of S.appts) if(a.patient_id===pid&&a.status==='Completed'&&a.start.slice(0,7)===period&&!invoiced(a.id)) add.push({appt_id:a.id,date:a.start.slice(0,10),descr:'Session - '+a.mode,amount_cents:rateFor(pid)});
+  for(const c of S.collaterals) if(c.patient_id===pid&&c.approved&&c.date.slice(0,7)===period&&!S.lines.some(l=>l.collateral_id===c.id)) add.push({collateral_id:c.id,date:c.date,descr:'Collateral service',amount_cents:c.charge_cents!=null?c.charge_cents:rateFor(pid)});
+  if(!add.length) return inv?inv.id:null;
+  if(!inv){inv={id:nid(),patient_id:pid,period,approved:0,issued:null};S.invoices.push(inv)}
+  for(const l of add) S.lines.push({id:nid(),invoice_id:inv.id,appt_id:null,collateral_id:null,...l});   // rate frozen into the line
+  log('generate invoice',inv.id); return inv.id;
+}
+const invoiceTotal=iid=>S.lines.filter(l=>l.invoice_id===iid).reduce((s,l)=>s+l.amount_cents,0);
+const approveInvoice=iid=>{const i=S.invoices.find(x=>x.id===iid);i.approved=1;i.issued=today();log('approve invoice',iid)};
+const recordPayment=(pid,date,cents,method)=>{S.payments.push({id:nid(),patient_id:pid,date,amount_cents:cents,method});log('payment',pid)};
+const balance=pid=>S.invoices.filter(i=>i.patient_id===pid&&i.approved).reduce((s,i)=>s+invoiceTotal(i.id),0)-S.payments.filter(p=>p.patient_id===pid).reduce((s,p)=>s+p.amount_cents,0);
+function previousBalance(iid){const i=S.invoices.find(x=>x.id===iid);
+  const b=S.invoices.filter(v=>v.patient_id===i.patient_id&&v.approved&&v.id<iid).reduce((s,v)=>s+invoiceTotal(v.id),0);
+  const p=S.payments.filter(x=>x.patient_id===i.patient_id&&x.date<=(i.issued||'9999')).reduce((s,x)=>s+x.amount_cents,0); return b-p}
+function addAdjustment(iid,label,cents){if(S.invoices.find(x=>x.id===iid).approved)return 'BLOCKED: invoice already approved.';
+  S.lines.push({id:nid(),invoice_id:iid,appt_id:null,collateral_id:null,date:today(),descr:(label||'Adjustment').slice(0,60),amount_cents:cents});log('adjustment',iid);return ''}
+function removeLine(lid){const l=S.lines.find(x=>x.id===lid);if(!l||S.invoices.find(i=>i.id===l.invoice_id).approved)return 'BLOCKED: invoice already approved.';S.lines=S.lines.filter(x=>x.id!==lid);log('remove line',lid);return ''}
+function history(n=100){return [...S.audit].reverse().slice(0,n).map(r=>{let who='';
+  if(['status','mode','move','add appt','told','tele offered'].includes(r.action)){const a=A(r.ref);if(a)who=pn(a.patient_id)+', '+a.start}
+  return [r.ts.replace('T',' '),r.action+(r.undone?' (undone)':''),who]})}
+
+// ================= encryption =================
+// A random data key encrypts everything. It is locked by the password AND by a printed recovery key.
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const ITER=()=>window.PA_ITER||600000;
+async function pwKey(pw,salt,iter){const k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const normRk=s=>s.replace(/[-\s]/g,'').toUpperCase();
+async function rkKey(rk){return crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',te.encode(normRk(rk))),'AES-GCM',false,['encrypt','decrypt'])}
+async function wrap(key,dek){const n=rnd(12);return {n:b64(n),c:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv:n,additionalData:te.encode('wrap')},key,dek))}}
+async function unwrap(key,w){try{return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(w.n),additionalData:te.encode('wrap')},key,unb(w.c)))}catch(e){throw new Error('WRONG')}}
+const B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function newRecoveryKey(){const b=rnd(16);let bits='',out='';for(const x of b)bits+=x.toString(2).padStart(8,'0');
+  for(let i=0;i+5<=bits.length;i+=5)out+=B32[parseInt(bits.slice(i,i+5),2)];return out.slice(0,24).match(/.{4}/g).join('-')}   // 24 letters = 120 bits
+const V={hdr:null,dek:null};   // unlocked vault
+async function vCreate(pw){const dek=rnd(32),salt=rnd(16),rk=newRecoveryKey();
+  V.hdr={v:1,iter:ITER(),salt:b64(salt),pw:await wrap(await pwKey(pw,salt,ITER()),dek),rk:await wrap(await rkKey(rk),dek)};V.dek=dek;return rk}
+async function vUnlock(secret,blob){const h=blob.hdr;let dek;
+  try{dek=await unwrap(await pwKey(secret,unb(h.salt),h.iter),h.pw)}catch(e){dek=await unwrap(await rkKey(secret),h.rk)}
+  V.hdr=h;V.dek=dek}
+async function vCheckPw(pw){try{const d=await unwrap(await pwKey(pw,unb(V.hdr.salt),V.hdr.iter),V.hdr.pw);return b64(d)===b64(V.dek)}catch(e){return false}}
+const dekKey=()=>crypto.subtle.importKey('raw',V.dek,'AES-GCM',false,['encrypt','decrypt']);
+async function vEncode(state){const n=rnd(12),h=JSON.stringify(V.hdr);
+  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv:n,additionalData:te.encode(h)},await dekKey(),te.encode(JSON.stringify(state)));
+  return JSON.stringify({hdr:V.hdr,n:b64(n),c:b64(c)})}
+async function vDecode(blobText){const b=JSON.parse(blobText);
+  try{return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(b.n),additionalData:te.encode(JSON.stringify(b.hdr))},await dekKey(),unb(b.c))))}catch(e){throw new Error('WRONG')}}
+async function vSetPassword(pw){const salt=rnd(16);V.hdr={...V.hdr,salt:b64(salt),iter:ITER(),pw:await wrap(await pwKey(pw,salt,ITER()),V.dek)}}
+async function vNewRecovery(){const rk=newRecoveryKey();V.hdr={...V.hdr,rk:await wrap(await rkKey(rk),V.dek)};return rk}
+
+// ================= storage (IndexedDB + a localStorage mirror) =================
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('practice-assistant',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function kvGet(k){try{const db=await idb();return await new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return undefined}}
+async function kvSet(k,v){try{const db=await idb();await new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}}
+async function loadBlob(){const a=await kvGet('cur');if(a)return a;return localStorage.getItem('pa_cur')||null}
+let saveChain=Promise.resolve(),lastSnap=0,saveState='saved';
+function scheduleSave(){saveState='saving';saveChain=saveChain.then(async()=>{
+  if(!S||!V.dek){saveState='saved';return}
+  const blob=await vEncode(S);const old=await kvGet('cur');if(old)await kvSet('prev',old);
+  await kvSet('cur',blob);try{localStorage.setItem('pa_cur',blob)}catch(e){}syncSoon(blob);
+  if(Date.now()-lastSnap>600000){lastSnap=Date.now();const sn=(await kvGet('snaps'))||[];sn.unshift({t:new Date().toISOString().slice(0,16).replace('T',' '),blob});await kvSet('snaps',sn.slice(0,10))}
+  saveState='saved';showSync()}).catch(()=>{saveState='error';const el=document.getElementById('sv');if(el){el.textContent='Not saved';el.className='pill err'}})}
+function commit(){S.changes=(S.changes||0)+1;scheduleSave()}
+
+// ================= automatic cloud saving =================
+// Every save is also sent, already encrypted, to the practitioner's OWN private GitHub folder. GitHub only ever holds scrambled data.
+const FILE='practice.pav';
+const SY={cfg:null,state:'off',timer:null,busy:false,lastOk:null,pullT:null,conflict:null,latest:null,fail:0,again:false,cAt:0};
+const loadCfg=()=>{try{SY.cfg=JSON.parse(localStorage.getItem('pa_sync')||'null')}catch(e){SY.cfg=null}};
+const saveCfg=()=>localStorage.setItem('pa_sync',JSON.stringify(SY.cfg));
+const isDirty=()=>localStorage.getItem('pa_dirty')==='1';
+const setDirty=v=>localStorage.setItem('pa_dirty',v?'1':'0');
+const syncText=()=>!SY.cfg?'Saved on this computer':SY.state==='error'?'CLOUD NOT SAVING':SY.state==='offline'?'Saved here. Cloud when online':SY.state==='pending'?'Saving...':SY.state==='conflict'?'Needs your choice':'Saved to cloud '+(SY.lastOk?new Date(SY.lastOk).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'');
+function showSync(){const el=document.getElementById('sv');if(el){el.textContent=syncText();el.className='pill'+(SY.state==='error'?' err':'')}}
+async function gh(method,path,body,params={},accept='application/vnd.github+json'){
+  const c=SY.cfg;const u=new URL(`${c.api||window.PA_API||'https://api.github.com'}/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${path?'/'+path:''}`);
+  Object.entries({...params,_:Date.now()}).forEach(([k,v])=>u.searchParams.set(k,v));
+  return fetch(u,{method,cache:'no-store',headers:{Authorization:'Bearer '+c.token,Accept:accept,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined})}
+async function remoteGet(ref){
+  const r=await gh('GET','contents/'+FILE,null,ref?{ref}:{});
+  if(r.status===404)return null; if(!r.ok)throw new Error('http '+r.status);
+  const j=await r.json();let text;
+  if(j.encoding==='base64'&&j.content)text=td.decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+  else{const r2=await gh('GET','contents/'+FILE,null,ref?{ref}:{},'application/vnd.github.raw+json');text=await r2.text()}
+  return {sha:j.sha,text}}
+async function remotePut(text){
+  const body={message:'save',content:b64(te.encode(text))};if(SY.cfg.sha)body.sha=SY.cfg.sha;
+  const r=await gh('PUT','contents/'+FILE,body);
+  if(r.status===409||r.status===422){const e=new Error('conflict');e.conflict=true;throw e}
+  if(!r.ok)throw new Error('http '+r.status);const j=await r.json();SY.cfg.sha=j.content.sha;saveCfg()}
+function syncSoon(blob){if(!SY.cfg)return;SY.latest=blob;setDirty(true);if(SY.state!=='conflict')SY.state='pending';showSync();clearTimeout(SY.timer);SY.timer=setTimeout(syncNow,2500)}
+async function syncNow(){
+  if(!SY.cfg||SY.conflict)return;if(SY.busy){SY.again=true;return}
+  if(!navigator.onLine){SY.state='offline';showSync();return}
+  SY.busy=true;const was=SY.state;const blob=SY.latest||await loadBlob();
+  try{await remotePut(blob);if(!SY.latest||SY.latest===blob)setDirty(false);else SY.again=true;SY.state='ok';SY.lastOk=Date.now();SY.fail=0}
+  catch(e){
+    if(e.conflict){try{const r=await remoteGet();if(r&&r.sha!==SY.cfg.sha)await enterConflict(r);else{SY.cfg.sha=r?r.sha:null;saveCfg();SY.again=true}}catch(x){SY.state='error'}}
+    else{SY.state=navigator.onLine?'error':'offline';SY.fail++;clearTimeout(SY.timer);SY.timer=setTimeout(syncNow,Math.min(300000,15000*SY.fail))}}
+  finally{SY.busy=false;showSync();if(S&&(was==='error')!==(SY.state==='error')){const ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}if(SY.again&&SY.state==='ok'){SY.again=false;syncSoon(SY.latest||blob)}}}
+async function enterConflict(remote){
+  let state;try{state=await vDecode(remote.text)}catch(e){SY.state='error';return}
+  SY.conflict={remote,state};SY.state='conflict';showSync();if(S)render()}
+async function pullCheck(){
+  if(!SY.cfg||SY.conflict||SY.busy)return;
+  const r=await remoteGet();if(!r||r.sha===SY.cfg.sha)return;
+  if(isDirty()){await enterConflict(r);return}
+  const st=await vDecode(r.text);S=st;V.hdr=JSON.parse(r.text).hdr;SY.cfg.sha=r.sha;saveCfg();
+  await kvSet('prev',await kvGet('cur'));await kvSet('cur',r.text);try{localStorage.setItem('pa_cur',r.text)}catch(e){}
+  SY.state='ok';SY.lastOk=Date.now();const ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}
+function startSync(){loadCfg();if(!SY.cfg)return;SY.state='pending';showSync();
+  pullCheck().then(()=>{if(isDirty())syncNow();else if(SY.state!=='conflict'){SY.state='ok';SY.lastOk=Date.now();showSync()}}).catch(()=>{SY.state=navigator.onLine?'error':'offline';showSync()});
+  clearInterval(SY.pullT);SY.pullT=setInterval(()=>{if(S&&SY.cfg&&!SY.busy&&!isDirty())pullCheck().catch(()=>{})},45000)}
+window.addEventListener('focus',()=>{if(S&&SY.cfg&&!SY.busy)pullCheck().then(()=>{if(isDirty())syncNow()}).catch(()=>{})});
+window.addEventListener('online',()=>{if(SY.cfg&&isDirty())syncNow()});
+async function loadCommits(){try{const r=await gh('GET','commits',null,{path:FILE,per_page:30});if(r.ok)window._commits=(await r.json()).map(c=>({sha:c.sha,t:c.commit.committer.date}))}catch(e){}}
+const connectForm=(act)=>`<form ${act}>GitHub user name<br><input name=owner autocapitalize=none><br>Data folder name<br><input name=repo value="practice-data" autocapitalize=none><br>Access code (token)<br><input type=password name=token><br><button class=go>Connect</button></form>`;
+function cloudSection(){
+  if(!SY.cfg)return `<div class=card><h2>Automatic cloud saving</h2><p>Not turned on. When on, every change is saved automatically to your own private online folder, locked with your password first so no one else can read it. Your phone and laptop then share the same information.</p>${connectForm('data-act=connect_cloud')}<p class=note>This is set up once, with your helper.</p></div>`;
+  const rows=(window._commits||[]).slice(1,16).map(c=>`<tr><td>${new Date(c.t).toLocaleString()}</td><td>${fb('tm',{sha:c.sha},'Go back to this','stop','Replace everything with this older version?')}</td></tr>`).join('');
+  return `<div class="card ${SY.state==='error'?'bad':'good'}"><h2>Automatic cloud saving: ON</h2><p>${esc(syncText())}</p><details><summary class=btn>Go back in time</summary><table>${rows||'<tr><td>No older versions yet</td></tr>'}</table></details><details><summary class=btn>Replace access code</summary><form data-act=newtoken>New access code (token)<br><input type=password name=token><br><button class=go>Save</button></form></details>${fb('disc',{},'Turn off','stop','Stop saving to the cloud? Your data stays on this computer.')}</div>`}
+function conflictPage(){const c=SY.conflict;const sum=s=>`${s.patients.length} patients, ${s.appts.length} appointments, last change ${s.audit.length?s.audit[s.audit.length-1].ts.replace('T',' '):'none'}`;
+  return `<h1>Two versions of your data</h1><div class="msg bad">This computer and your cloud copy were both changed. Choose which to keep. The other one is kept in history and can be brought back.</div>
+  <div class=card><b>This computer</b><br>${sum(S)}<br>${fb('resolve',{w:'mine'},"Keep this computer's version",'go')}</div>
+  <div class=card><b>Cloud copy (another device)</b><br>${sum(c.state)}<br>${fb('resolve',{w:'theirs'},'Use the cloud copy')}</div>`}
+
+// ================= backup files =================
+async function downloadBackup(tag='backup'){
+  const blob=await vEncode(S);const f=new Blob([blob],{type:'application/octet-stream'});
+  const a=document.createElement('a');const t=new Date();a.href=URL.createObjectURL(f);
+  a.download='practice-'+ymd(t).replace(/-/g,'')+'-'+pad(t.getHours())+pad(t.getMinutes())+pad(t.getSeconds())+'-'+tag+'.pav';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+  S.lastBackup=new Date().toISOString();S.changes=0;scheduleSave();
+}
+const backupAgeHours=()=>S&&S.lastBackup?(Date.now()-new Date(S.lastBackup))/36e5:null;
+
+// ================= UI =================
+const $app=document.getElementById('app');
+let flash='',pending=null,idleT=null,fails=0,lockedUntil=0,pendingRk=null,mustChange=false,zoom=parseFloat(localStorage.pa_zoom||1);
+const fb=(act,f,label,cls='',conf='')=>`<form data-act="${act}" ${conf?`data-confirm="${esc(conf)}"`:''} style="display:inline">${Object.entries(f).map(([k,v])=>`<input type=hidden name="${k}" value="${esc(v)}">`).join('')}<button class="${cls}">${label}</button></form>`;
+const hid=f=>Object.entries(f).map(([k,v])=>`<input type=hidden name="${k}" value="${esc(v)}">`).join('');
+const patientSel=(name='patient_id',sel)=>`<select name=${name}>${S.patients.filter(p=>p.active).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value=${p.id}${p.id===sel?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`;
+const sel=(name,opts,cur)=>`<select name=${name}>${opts.map(o=>`<option${o===cur?' selected':''}>${o}</option>`).join('')}</select>`;
+
+function shell(body,nav=true){
+  let top='';
+  if(nav&&S){const h=backupAgeHours();
+    if(SY.cfg){if(SY.state==='error')top+='<div class="msg bad"><b>Saving to the cloud has paused.</b> Your work is still safe on this computer. <a class=btn href="#/backup">Fix it</a></div>'}
+    else if((h===null||h>24)&&!location.hash.startsWith('#/backup'))top+=`<div class="msg"><b>Extra safe-keeping is not turned on yet.</b> Your work is saved on this computer. <a class=btn href="#/backup">Set it up</a></div>`}
+  const cur=location.hash.split('?')[0]||'#/',on=h=>cur===h||(h==='#/month'&&/^#\/(week|day)/.test(cur))||(h==='#/patients'&&/^#\/(patient|import|collateral)/.test(cur))||(h==='#/billing'&&/^#\/invoice/.test(cur))?' class=on':'';
+  const head=nav&&S?`<header><a class=brand href="#/"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><defs><linearGradient id="lgSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f29b4b"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="#0f4c5c"/><path d="M8 40a24 24 0 0 1 48 0z" fill="url(#lgSh)"/><g stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M32 8v5M14 15l3.5 3.5M50 15l-3.5 3.5M6 31h5M53 31h5"/></g><path d="M6 42h52M12 48h40M20 54h24" stroke="#bfe3e0" stroke-width="3" stroke-linecap="round"/></svg><span><b>New Horizons</b><small>Practice Assistant</small></span></a>
+    <nav><a href="#/"${on('#/')}>Today</a><a href="#/month"${on('#/month')}>Calendar</a><a href="#/patients"${on('#/patients')}>Patients</a><a href="#/billing"${on('#/billing')}>Billing</a><a href="#/sunday"${on('#/sunday')}>Sunday</a>
+    <details class=more><summary>More &#9662;</summary><div><a href="#/history">What changed (History)</a><a href="#/backup">Safety &amp; backups</a><a href="#/import">Import records</a></div></details></nav>
+    <span class=tools><span id=sv class=pill>Saved</span><button onclick="sz(.1)" title="Bigger text">A+</button><button onclick="sz(-.1)" title="Smaller text">A-</button><button data-lock title="Lock now">&#128274; Lock</button></span></header>`:'';
+  const fl=flash?`<div class="msg${/^(BLOCKED|WARNING)/.test(flash)?' bad':''}">${esc(flash)}</div>`:'';flash='';
+  return `${head}<main>${fl}${top}${body}<p class=foot>New Horizons Practice Assistant helps with paperwork only. Every decision is yours. If no warning appears, that does not mean something is ethical or legal. Nothing is ever sent to anyone by this program.</p></main>`;
+}
+window.sz=d=>{zoom=Math.max(.8,Math.min(1.8,zoom+d));localStorage.pa_zoom=zoom;document.body.style.zoom=zoom};
+window.doBackup=async()=>{await downloadBackup();flash='Backup file saved to your Downloads folder. Copy it to a USB drive or cloud folder as a second copy.';render()};
+
+function apptCard(a,d){
+  const name=pn(a.patient_id),other=a.mode==='In person'?'Teletherapy':'In person',st=s=>fb('status',{id:a.id,d,status:s},s,s==='Completed'?'go':(s==='Canceled'||s==='No-show')?'stop':'');
+  let extra='';
+  if(a.role==='Backup')extra+=`<br><span class=warn>${a.told?'Patient has been told':'Not told yet (internal only)'}</span> ${fb('told',{id:a.id,d,v:a.told?0:1},a.told?'Mark not told':'Mark patient told')}${fb('activate',{id:a.id,d},'Make main appointment')}`;
+  if(['Canceled','No-show'].includes(a.status))extra+=a.tele_offered?'<br>Teletherapy offered.':`<br>${fb('offer',{id:a.id,d},'Mark: teletherapy offered')}`;
+  return `<div class=card><b>${a.start.slice(11)}</b> &nbsp; ${esc(name)} &nbsp; ${a.minutes} min &nbsp; ${a.mode} &nbsp; (${a.role})<br><span class="chip s-${a.status.replace(/\W/g,'')}">${a.status}</span>${extra}<br>
+    ${st('Arrived')}${st('In progress')}${st('Completed')}${st('Canceled')}${st('No-show')}${st('Confirmed')}${fb('mode',{id:a.id,d,mode:other},'Switch to '+other)}
+    <a class=btn href="#/draft?id=${a.id}">Write message</a>
+    <details><summary class=btn>Move</summary><form data-act=move>${hid({id:a.id,d})}<input type=date name=nd value="${a.start.slice(0,10)}"> <input type=time name=nt value="${a.start.slice(11)}"> <button class=go>Move it</button></form></details></div>`;
+}
+const addForm=d=>`<h2>Add appointment</h2><form data-act=add>${hid({d})}Patient<br>${patientSel()}<br>Time<br><input type=time name=t value="09:00"><br>Minutes<br><input name=minutes value=45 size=4 inputmode=numeric><br>
+  Place<br>${sel('mode',['In person','Teletherapy'])}<br>Main or backup<br>${sel('role',['Primary','Backup'])}<br>
+  Repeat<br><select name=every><option value=0>Just this once<option value=7>Every week<option value=14>Every 2 weeks<option value=28>Every 4 weeks</select> for <input name=count value=8 size=2 inputmode=numeric> times<br>
+  <button class=go>Save appointment</button></form>`;
+
+const pages={
+  today(){const t=today();const rows=S.appts.filter(a=>a.start.slice(0,10)===t&&a.role==='Primary'&&!['Canceled','Rescheduled'].includes(a.status)).sort(byTime);
+    const owed=S.patients.reduce((s,p)=>s+Math.max(0,balance(p.id)),0);const first=S.patients.length===0;
+    return `<h1>${prettyDay(t)}</h1>${first?`<div class="msg good"><b>Welcome.</b> To get started, bring in your existing records, or add your first patient.<br><a class="btn go" href="#/import">Bring in my records</a><a class=btn href="#/patient?id=0">Add a patient</a></div>`:''}
+      <div class=card><b style="color:var(--brand);font-size:26px">Today</b>${rows.length?'<table>'+rows.map(a=>`<tr><td>${a.start.slice(11)}</td><td>${esc(pn(a.patient_id))}</td><td>${a.mode}</td><td>${a.status}</td></tr>`).join('')+'</table>':'<p>Nothing scheduled today.</p>'}
+      <a class="btn go" href="#/day?d=${t}">Open today</a></div>
+      <a class=btn href="#/month">Calendar</a><a class=btn href="#/sunday">Sunday</a><a class=btn href="#/billing">Billing</a><a class=btn href="#/patients">Patients</a>
+      <p>Total owed to you right now: <b>${money(owed)}</b></p>`},
+  month(q){const m=q.m||today().slice(0,7);const [y,mo]=m.split('-').map(Number);
+    const prev=mo>1?`${y}-${pad(mo-1)}`:`${y-1}-12`,nxt=mo<12?`${y}-${pad(mo+1)}`:`${y+1}-01`;
+    const cnt={};S.appts.filter(a=>a.start.slice(0,7)===m&&a.role==='Primary'&&['Tentative','Confirmed','Arrived','In progress','Completed'].includes(a.status)).forEach(a=>cnt[a.start.slice(0,10)]=(cnt[a.start.slice(0,10)]||0)+1);
+    const first=new Date(y,mo-1,1),start=addDays(first,-first.getDay());let rows='';
+    for(let w=0;w<6;w++){const days=[];for(let i=0;i<7;i++)days.push(addDays(start,w*7+i));if(days[0].getMonth()!==mo-1&&days[0]>first)break;
+      rows+='<tr>'+days.map(d=>d.getMonth()!==mo-1?'<td></td>':`<td><a href="#/day?d=${ymd(d)}"><b>${d.getDate()}</b></a><br>${cnt[ymd(d)]?cnt[ymd(d)]+' visits':''}</td>`).join('')+'</tr>'}
+    return `<h1>${MONTHS[mo-1]} ${y}</h1><a class=btn href="#/month?m=${prev}">&larr; Earlier</a><a class=btn href="#/month?m=${nxt}">Later &rarr;</a><a class="btn go" href="#/day?d=${today()}">Today</a><a class=btn href="#/week?d=${today()}">Week view</a>
+      <table class=cal><tr>${DAYS.map(d=>'<th>'+d.slice(0,3)+'</th>').join('')}</tr>${rows}</table><button class=noprint onclick="print()">Print this month</button>`},
+  week(q){const d=pd(q.d||today()),s=addDays(d,-d.getDay());let out='';
+    for(let i=0;i<7;i++){const x=addDays(s,i),k=ymd(x),items=S.appts.filter(a=>a.start.slice(0,10)===k).sort(byTime);
+      out+=`<div class=card><a href="#/day?d=${k}"><b>${DAYS[x.getDay()]} ${MONTHS[x.getMonth()]} ${x.getDate()}</b></a><br>${items.map(a=>`${a.start.slice(11)} &nbsp; ${esc(pn(a.patient_id))} &nbsp; ${a.status}${a.role==='Backup'?' (backup)':''}`).join('<br>')||'Nothing scheduled'}</div>`}
+    return `<h1>Week of ${ymd(s)}</h1><a class=btn href="#/week?d=${ymd(addDays(s,-7))}">&larr; Earlier</a><a class=btn href="#/week?d=${ymd(addDays(s,7))}">Later &rarr;</a><a class=btn href="#/month">Month</a>${out}<button class=noprint onclick="print()">Print this week</button>`},
+  day(q){const d=q.d||today(),cards=S.appts.filter(a=>a.start.slice(0,10)===d).sort(byTime).map(a=>apptCard(a,d)).join('');
+    const fw=freeWindows(d).map(w=>w.join(' to ')).join(', ')||'none';
+    return `<h1>${prettyDay(d)}</h1><a class=btn href="#/week?d=${d}">Week</a><a class=btn href="#/sunday?d=${d}">Sunday view</a>${fb('undo',{d},'Undo last change')}${cards||'<p>Nothing scheduled.</p>'}<p class=note>Open times (main appointments): ${fw}</p>${addForm(d)}<a class=btn href="#/collateral">Add collateral</a><button class=noprint onclick="print()">Print this day</button>`},
+  sunday(q){const t=new Date();const nextSun=ymd(addDays(t,(7-t.getDay())%7));const d=q.d||nextSun;
+    const v=sundayView(d,d===today()?pad(t.getHours())+':'+pad(t.getMinutes()):'00:00');
+    const sec=(title,rows,empty='None')=>`<h2>${title}</h2>${rows.map(a=>apptCard(a,d)).join('')||'<p>'+empty+'</p>'}`;
+    return `<h1>Sunday: ${d}</h1><p class=note>Suggestions only. Nothing changes and nobody is contacted unless you press a button.</p>${v.suggestions.map(s=>`<div class=msg>${esc(s)}</div>`).join('')}
+      ${sec('Now',v.current,'No one in session.')}${sec('Arrived and waiting',v.arrived)}${sec('Coming up',v.upcoming)}${sec('Backup patients',v.backups)}
+      <h2>Open times</h2><p>${v.free.map(w=>w.join(' to ')).join('<br>')||'No open times.'}</p>${sec('Waiting to be rescheduled',v.awaiting_resched)}${sec('Not seen: may need a teletherapy offer',v.awaiting_tele)}<a class=btn href="#/day?d=${d}">Add an appointment</a>`},
+  patients(){const rows=S.patients.filter(p=>p.active).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<tr><td><a href="#/patient?id=${p.id}">${esc(p.name)}</a></td><td>${money(rateFor(p.id))}${p.rate_cents==null?'':' (special)'}</td><td>${money(balance(p.id))}</td></tr>`).join('');
+    const prac=S.patients.some(p=>p.practice);
+    return `<h1>Patients</h1><a class="btn go" href="#/patient?id=0">Add a patient</a><a class=btn href="#/import">Import from files</a>${prac?fb('sample',{},'Fill with a sample month (fake)','go')+fb('rmpractice',{},'Remove practice patients and their records','stop','Remove all practice patients and everything recorded for them?'):fb('addpractice',{},'Add practice patients (fake)')}
+      <table><tr><th>Name</th><th>Session fee</th><th>Owes now</th></tr>${rows}</table>
+      <h2>Standard fee</h2><form data-act=rate><input name=rate value="${S.settings.default_rate_cents/100}" inputmode=decimal> dollars <button>Save</button></form><p class=note>Changing a fee never changes an invoice already issued.</p>`},
+  patient(q){const pid=+q.id,r=pid?P(pid):null,g=(f,dv='')=>r&&r[f]!=null?r[f]:dv;
+    const form=`<form data-act=psave>${hid({id:pid})}Name<br><input name=name value="${esc(g('name'))}"><br>Phone (optional)<br><input name=phone value="${esc(g('phone'))}" inputmode=tel><br>Special fee in dollars (empty = standard)<br><input name=rate value="${r&&r.rate_cents!=null?r.rate_cents/100:''}" inputmode=decimal><br>
+      Preferred place<br>${sel('pref_mode',['In person','Teletherapy'],g('pref_mode','In person'))}<br>Willing to switch to teletherapy<br>${sel('tele_ok',['Unknown','Yes','No'],g('tele_ok','Unknown'))}<br>Times that work (short note)<br><input name=availability value="${esc(g('availability'))}" size=30><br>
+      OK to contact by text/phone about scheduling?<br>${sel('consent',['Not recorded','Yes','No'],g('consent','Not recorded'))}<br><p class=note>Keep this to scheduling and billing facts only. No clinical details.</p><button class=go>Save</button></form>`;
+    let hist='';if(r){const inv=S.invoices.filter(i=>i.patient_id===pid).sort((a,b)=>b.period.localeCompare(a.period)).map(i=>`<tr><td>${i.period}</td><td>${i.approved?'Approved':'Draft'}</td><td>${money(invoiceTotal(i.id))}</td><td><a href="#/invoice?id=${i.id}">Open</a></td></tr>`).join('');
+      const pay=S.payments.filter(x=>x.patient_id===pid).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${x.date}</td><td>${money(x.amount_cents)}</td><td>${x.method}</td></tr>`).join('');
+      hist=`<h2>Billing history</h2><p>Owes now: <b>${money(balance(pid))}</b></p><table><tr><th>Month</th><th>State</th><th>Total</th><th></th></tr>${inv}</table><h3>Payments</h3><table><tr><th>Date</th><th>Amount</th><th>How</th></tr>${pay}</table>`;
+      if(r.tele_ok==='No')hist='<p class=warn>Profile says this patient is not willing to do teletherapy.</p>'+hist}
+    return `<h1>${esc(g('name'))||'New patient'}</h1>${form}${hist}`},
+  collateral(){const rows=[...S.collaterals].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(c=>{const st=collateralState(c.kind,c.minutes);
+      const ok=!c.approved&&!st.startsWith('Not')?fb('apcol',{id:c.id},'Approve charge','go'):(c.approved?'Approved':'');return `<tr><td>${c.date}</td><td>${esc(pn(c.patient_id))}</td><td>${c.kind}, ${c.minutes} min</td><td>${st}</td><td>${ok}</td></tr>`}).join('');
+    return `<h1>Collateral</h1><form data-act=col>Patient<br>${patientSel()}<br>Date<br><input type=date name=date value="${today()}"><br>Type of work<br>${sel('kind',['Writing','Reading','Reading and writing'])}<br>Minutes<br><input name=minutes size=4 inputmode=numeric><br>
+      Different charge in dollars (leave empty for one full session)<br><input name=charge size=6 inputmode=decimal><br><button class=go>Save</button></form>
+      <p class=note>More than 15 minutes of writing counts as a full session. Reading alone is not billed. Mixed time is flagged for you to decide. You approve every collateral charge.</p><table>${rows}</table>`},
+  billing(q){const m=q.m||today().slice(0,7);let billed=0,unpaid=0;
+    const rows=S.patients.filter(p=>p.active).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>{const inv=S.invoices.filter(i=>i.patient_id===p.id&&i.period===m);const t=inv.reduce((s,i)=>s+invoiceTotal(i.id),0);billed+=t;const b=balance(p.id);if(b>0)unpaid++;
+      return `<tr><td><a href="#/patient?id=${p.id}">${esc(p.name)}</a></td><td>${money(t)}</td><td>${money(b)}</td><td>${inv.map(i=>`<a class=btn href="#/invoice?id=${i.id}">${i.approved?'Invoice':'Draft'}</a>`).join('')}</td></tr>`}).join('');
+    const paid=S.payments.filter(x=>x.date.slice(0,7)===m).reduce((s,x)=>s+x.amount_cents,0);
+    const done=S.appts.filter(a=>a.status==='Completed'&&a.start.slice(0,7)===m).length,col=S.collaterals.filter(c=>c.approved&&c.date.slice(0,7)===m).length;
+    const [y,mo]=m.split('-').map(Number),prev=mo>1?`${y}-${pad(mo-1)}`:`${y-1}-12`,nxt=mo<12?`${y}-${pad(mo+1)}`:`${y+1}-01`;
+    return `<h1>Billing for ${m}</h1><a class=btn href="#/billing?m=${prev}">&larr;</a><a class=btn href="#/billing?m=${nxt}">&rarr;</a>${fb('gen',{m},"Prepare this month's invoices",'go')}
+      <div class=card>Billed: <b>${money(billed)}</b> &nbsp; Collected this month: <b>${money(paid)}</b> &nbsp; Sessions done: <b>${done}</b> &nbsp; Collaterals: <b>${col}</b> &nbsp; Patients owing: <b>${unpaid}</b></div>
+      <table><tr><th>Patient</th><th>This month</th><th>Owes now</th><th></th></tr>${rows}</table>
+      <h2>Record a payment</h2><form data-act=pay>${patientSel()}<br>Amount in dollars<br><input name=amount inputmode=decimal><br>Date<br><input type=date name=date value="${today()}"><br>How paid<br>${sel('method',['Check','Money order','Zelle','Venmo','Cash'])}<br><button class=go>Record payment</button></form>
+      <p class=note>A payment reduces what the patient owes, oldest first. A payment larger than the balance shows as a credit.</p>`},
+  invoice(q){const iid=+q.id,i=S.invoices.find(x=>x.id===iid);if(!i)return '<h1>Not found</h1>';const L=S.lines.filter(l=>l.invoice_id===iid).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id),t=invoiceTotal(iid);
+    const prev=i.approved?previousBalance(iid):balance(i.patient_id);
+    const body=L.map(l=>`<tr><td>${l.date}</td><td>${esc(l.descr)}</td><td>${money(l.amount_cents)}</td><td class=noprint>${i.approved?'':fb('rmline',{id:l.id,inv:iid},'Remove','stop')}</td></tr>`).join('');
+    const pays=S.payments.filter(x=>x.patient_id===i.patient_id&&x.date.slice(0,7)===i.period);
+    const act=i.approved?'':`<div class=noprint><form data-act=adj>${hid({id:iid})}Add a credit or charge: <input name=label placeholder="what for" size=18> <input name=amount placeholder="-50 or 50" size=8 inputmode=decimal><button>Add</button></form>${fb('apinv',{id:iid},'Approve this invoice','go')}<p class=note>Check it first. Nothing is sent anywhere. Print it or show it yourself.</p></div>`;
+    return `<h1>Invoice ${i.approved?'':'(DRAFT)'}</h1><p><b>${esc(pn(i.patient_id))}</b><br>Period: ${i.period} &nbsp; Issued: ${i.issued||'not yet'}</p><table><tr><th>Date</th><th>Service</th><th>Charge</th><th class=noprint></th></tr>${body}</table>
+      <p>This month: <b>${money(t)}</b><br>Previous balance: ${money(prev)}<br><b>Total due: ${money(t+prev)}</b></p>${pays.length?'<h3>Payments received this month</h3><table>'+pays.map(x=>`<tr><td>${x.date}</td><td>${money(x.amount_cents)}</td><td>${x.method}</td></tr>`).join('')+'</table>':''}${act}<button class=noprint onclick="print()">Print</button>`},
+  history(){return `<h1>History of changes</h1><table><tr><th>When</th><th>What</th><th>Who</th></tr>${history().map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`},
+  draft(q){const a=A(+q.id),p=P(a.patient_id),first=p.name.split(' ')[0],t=q.t||'confirm',when=`${prettyDay(a.start)} at ${a.start.slice(11)}`;
+    const nd=q.nd||'',nt=q.nt||'';
+    const T={confirm:`Hello ${first}, this is to confirm your appointment on ${when}. Please let me know if you can attend.`,
+      cancel:`Hello ${first}, I need to cancel our appointment on ${when}. I am sorry for the inconvenience. I will contact you about a new time.`,
+      resched:`Hello ${first}, would ${nd?prettyDay(nd)+' at '+nt:'[new day and time]'} work for our appointment instead of ${when}? Please let me know.`,
+      tele:`Hello ${first}, would you like to meet by video at ${a.start.slice(11)} on ${prettyDay(a.start.slice(0,10))} instead? Please let me know.`,
+      backup:`Hello ${first}, I am holding a possible time for you on ${when}. I will confirm whether it is available. Please let me know if you could come then.`};
+    const warn=p.consent==='Yes'?'':`<div class="msg bad">WARNING: this patient's consent to be contacted is "${esc(p.consent)}". Check before sending.</div>`;
+    const btns=[['confirm','Confirm'],['cancel','Cancel notice'],['resched','Offer new time'],['tele','Offer teletherapy'],['backup','Backup notice']].map(([k,l])=>`<a class=btn href="#/draft?id=${a.id}&t=${k}">${l}</a>`).join('');
+    return `<h1>Message for ${esc(p.name)}</h1>${warn}${btns}${t==='resched'?`<form data-act=dr>${hid({id:a.id})}New date <input type=date name=nd value="${nd}"> time <input type=time name=nt value="${nt}"><button>Update</button></form>`:''}
+      <textarea id=dtxt>${esc(T[t])}</textarea><br><button class=go onclick="navigator.clipboard.writeText(document.getElementById('dtxt').value).then(()=>this.textContent='Copied')">Copy message</button>
+      <p class=note>Nothing is sent. This keeps clinical details out on purpose. Ordinary text messages and email are not private. Use only what the patient has agreed to.</p><a class=btn href="#/day?d=${a.start.slice(0,10)}">Back to the day</a>`},
+  backup(){const h=backupAgeHours(),snaps=window._snaps||[],cloud=!!SY.cfg,err=SY.state==='error';
+    const hero=err?['errbox','&#9888;','Saving to the cloud has paused','Your work is safe on this computer. Your helper can fix this in the tools below.']
+      :cloud?['','&#10004;','Everything is saved and safe','Your records save themselves, here and in your private cloud copy. Nothing for you to do. '+esc(syncText())]
+      :['warnbox','&#9201;','Saved on this computer only','Your work is saved here automatically. Ask your helper to turn on the private cloud copy so nothing is ever lost.'];
+    return `<h1>Safety &amp; backups</h1><div class="hero ${hero[0]}"><div class=ic>${hero[1]}</div><div><h2>${hero[2]}</h2><p>${hero[3]}</p></div></div>
+      <div class=card><b>If something ever goes wrong,</b> do not worry and do not delete anything. Call your helper. Everything can be brought back, including older versions.</div>
+      <details class=adv><summary>Tools for your helper (you do not need these)</summary>
+      ${cloudSection()}
+      <h2>Backup file</h2><div class="msg ${h!==null&&h<24?'good':''}">Last backup file: <b>${S.lastBackup?new Date(S.lastBackup).toLocaleString():'never'}</b></div>
+      <button class="go" onclick="doBackup()">Save a backup file now</button>
+      <p class=note>The file goes to Downloads and is locked with your password. Keep a copy on a USB drive or cloud folder you trust.</p>
+      <h2>Restore from a backup file</h2><form data-act=restore_file>Choose the file<br><input type=file id=rf accept=".pav"><br><button class=stop>Restore this file</button></form>
+      <h2>Automatic safety copies on this computer</h2><table>${snaps.map((s,i)=>`<tr><td>${s.t}</td><td>${fb('snap',{i},'Restore this','stop','Replace everything with this older copy?')}</td></tr>`).join('')||'<tr><td>None yet</td></tr>'}</table>
+      <h2>Password and recovery key</h2><form data-act=chpw>Current password<br><input type=password name=old><br>New password (8 or more characters)<br><input type=password name=new><br><button>Change password</button></form>
+      <form data-act=newrk data-confirm="Make a new recovery key? The old one stops working.">Lost the printed recovery key?<br>Password<br><input type=password name=pw><br><button>Make a new recovery key</button></form>
+      <h2>Phone</h2><p class=note>Open this same page on a phone and choose "Connect to your cloud copy" on the first screen.</p></details>`}
+};
+
+// ================= actions =================
+const F=f=>Object.fromEntries(f);
+const acts={
+  add(f){const start=`${f.d} ${f.t}`,pid=+f.patient_id,m=+f.minutes||45,every=+f.every||0;
+    if(slotPeople(start)>=2&&f.ack!=='1')return {confirm:`WARNING: this time would have ${slotPeople(start)+1} patients. Please think about how long each may wait and whether each is cared for. Add anyway?`};
+    if(every){const r=addRecurring(pid,start,m,f.mode,f.role,every,+f.count||1);return {go:'#/day?d='+f.d,msg:`Added ${r.made} appointments. ${r.notes.join(' ')}`}}
+    const r=addAppt(pid,start,m,f.mode,f.role);return {go:'#/day?d='+f.d,msg:r.msg||'Saved.'}},
+  status:f=>({go:'#/day?d='+f.d,msg:setStatus(+f.id,f.status)||'Updated. (Undo is available.)'}),
+  mode(f){if(f.mode==='Teletherapy'&&f.ack!=='1')return {confirm:'WARNING: before switching to teletherapy, make sure the patient will be in a place where you are licensed to treat them (for example, not in another state). Switch?'};
+    setMode(+f.id,f.mode);return {go:'#/day?d='+f.d,msg:'Updated. The visit is still charged only once.'}},
+  move(f){return {go:'#/day?d='+f.d,msg:moveAppt(+f.id,`${f.nd} ${f.nt}`)||'Moved. (Undo is available.) Nobody has been told.'}},
+  undo:f=>({go:'#/day?d='+f.d,msg:undoLast()}),
+  told(f){markTold(+f.id,+f.v);return {go:'#/day?d='+f.d,msg:'Saved.'}},
+  offer(f){teleOffered(+f.id);return {go:'#/day?d='+f.d,msg:'Saved.'}},
+  activate(f){activateBackup(+f.id);return {go:'#/day?d='+f.d,msg:'Now the main appointment. Nobody has been told yet.'}},
+  psave(f){if(!f.name.trim())return {go:'#/patients',msg:'A name is needed.'};const v={name:f.name.trim(),phone:f.phone.trim(),rate_cents:f.rate.trim()?dollars(f.rate):null,pref_mode:f.pref_mode,tele_ok:f.tele_ok,availability:f.availability.trim(),consent:f.consent};
+    if(+f.id)Object.assign(P(+f.id),v);else S.patients.push({id:nid(),active:1,...v});log('patient saved',+f.id);return {go:'#/patients',msg:'Saved.'}},
+  rate(f){S.settings.default_rate_cents=dollars(f.rate);return {go:'#/patients',msg:'Standard fee saved.'}},
+  col(f){const ch=f.charge.trim()?dollars(f.charge):null;if(ch!==null&&ch!==rateFor(+f.patient_id)&&f.ack!=='1')return {confirm:'WARNING: this charge is different from one full session, which is your stated policy. Keep it?'};
+    const r=addCollateral(+f.patient_id,f.date,f.kind,+f.minutes||0,ch);return {go:'#/collateral',msg:'Saved: '+r.state}},
+  apcol:f=>({go:'#/collateral',msg:approveCollateral(+f.id)||'Approved.'}),
+  gen(f){S.patients.filter(p=>p.active).forEach(p=>generateInvoice(p.id,f.m));return {go:'#/billing?m='+f.m,msg:'Drafts prepared. Open each one to check and approve.'}},
+  apinv(f){approveInvoice(+f.id);return {go:'#/invoice?id='+f.id,msg:'Approved.'}},
+  adj:f=>({go:'#/invoice?id='+f.id,msg:addAdjustment(+f.id,f.label,dollars(f.amount))||'Added.'}),
+  rmline:f=>({go:'#/invoice?id='+f.inv,msg:removeLine(+f.id)||'Removed.'}),
+  pay(f){recordPayment(+f.patient_id,f.date||today(),dollars(f.amount),f.method);return {go:'#/billing',msg:'Payment recorded.'}},
+  dr:f=>({go:`#/draft?id=${f.id}&t=resched&nd=${f.nd}&nt=${f.nt}`,msg:''}),
+  addpractice(){['Practice Patient One','Practice Patient Two','Practice Patient Three'].forEach(n=>S.patients.push({id:nid(),active:1,name:n,phone:'',rate_cents:null,pref_mode:'In person',tele_ok:'Yes',availability:'',consent:'Yes',practice:true}));return {go:'#/patients',msg:'Practice patients added.'}},
+  sample(){const ps=S.patients.filter(p=>p.practice);if(ps.length<3)return {go:'#/patients',msg:'Add practice patients first.'};
+    const now=new Date(),y=now.getFullYear(),mo=now.getMonth(),t=ymd(now);
+    for(let d=1;d<=new Date(y,mo+1,0).getDate();d++){const dt=new Date(y,mo,d),k=ymd(dt),dow=dt.getDay();
+      const mk=(p,time,min,mode,role)=>{const r=addAppt(p.id,`${k} ${time}`,min,mode,role);if(r.id&&k<t&&role==='Primary')A(r.id).status=(d%7===3&&p===ps[1])?'No-show':(d%11===0?'Canceled':'Completed')};
+      if(dow===0){mk(ps[0],'09:00',45,'In person','Primary');mk(ps[1],'09:00',45,'In person','Backup');mk(ps[2],'10:00',45,'In person','Primary');mk(ps[1],'11:00',45,'In person','Primary')}
+      if(dow===3)mk(ps[0],'18:00',50,'Teletherapy','Primary');if(dow===5)mk(ps[2],'12:00',45,'Teletherapy','Primary')}
+    return {go:'#/month',msg:'Sample month added (practice patients only).'}},
+  rmpractice(){const ids=new Set(S.patients.filter(p=>p.practice).map(p=>p.id));const aps=new Set(S.appts.filter(a=>ids.has(a.patient_id)).map(a=>a.id));
+    const invs=new Set(S.invoices.filter(i=>ids.has(i.patient_id)).map(i=>i.id));
+    S.patients=S.patients.filter(p=>!ids.has(p.id));S.appts=S.appts.filter(a=>!ids.has(a.patient_id));S.collaterals=S.collaterals.filter(c=>!ids.has(c.patient_id));
+    S.lines=S.lines.filter(l=>!invs.has(l.invoice_id));S.invoices=S.invoices.filter(i=>!invs.has(i.id));S.payments=S.payments.filter(p=>!ids.has(p.patient_id));
+    S.audit=S.audit.filter(r=>!(['status','mode','move','add appt','told','tele offered'].includes(r.action)&&aps.has(r.ref)));return {go:'#/patients',msg:'Practice patients and their records removed.'}},
+  async chpw(f){if(!await vCheckPw(f.old))return {go:'#/backup',msg:'BLOCKED: current password is wrong.'};if(f.new.length<8)return {go:'#/backup',msg:'The new password needs at least 8 characters.'};
+    await vSetPassword(f.new);mustChange=false;return {go:'#/backup',msg:'Password changed. Old backup files still open with the password they had, or the recovery key.'}},
+  async newrk(f){if(!await vCheckPw(f.pw))return {go:'#/backup',msg:'BLOCKED: password is wrong.'};pendingRk=await vNewRecovery();return {go:'#/recovery',msg:''}},
+  async restore_file(f){const file=document.getElementById('rf').files[0];if(!file)return {go:'#/backup',msg:'Choose a backup file first.'};
+    try{const st=await vDecode(await file.text());await kvSet('pre-restore',await vEncode(S));S=st;return {go:'#/',msg:'Restored. Your data from before is kept as a safety copy.'}}
+    catch(e){return {go:'#/backup',msg:'That file cannot be opened with this password. Nothing was changed.'}}},
+  async snap(f){const sn=(await kvGet('snaps'))||[];try{const st=await vDecode(sn[+f.i].blob);await kvSet('pre-restore',await vEncode(S));S=st;return {go:'#/',msg:'Restored.'}}catch(e){return {go:'#/backup',msg:'That copy cannot be opened. Nothing was changed.'}}},
+  async connect_cloud(f){SY.cfg={owner:f.owner.trim(),repo:f.repo.trim(),token:f.token.trim(),sha:null,api:window.PA_API};
+    try{const t=await gh('GET','');if(!t.ok)throw 0;const r=await remoteGet();if(r){SY.cfg=null;return {go:'#/backup',msg:'That cloud folder already has data in it. To use it on this computer, use "Connect to your cloud copy" on the first screen.'}}}
+    catch(e){SY.cfg=null;return {go:'#/backup',msg:'Could not reach that folder. Check the user name, folder name and access code.'}}
+    saveCfg();SY.state='pending';startSync();return {go:'#/backup',msg:'Cloud saving is on.'}},
+  newtoken(f){if(!f.token.trim())return {go:'#/backup',msg:'Paste the new access code first.'};SY.cfg.token=f.token.trim();saveCfg();SY.state='pending';setTimeout(syncNow,500);return {go:'#/backup',msg:'Saved. Trying the cloud again.'}},
+  disc(){SY.cfg=null;SY.state='off';localStorage.removeItem('pa_sync');setDirty(false);return {go:'#/backup',msg:'Cloud saving is off. Your data stays on this computer.'}},
+  async tm(f){try{const r=await remoteGet(f.sha);const st=await vDecode(r.text);await kvSet('pre-restore',await vEncode(S));S=st;return {go:'#/',msg:'Went back to that version. Your newer version is kept in history.'}}catch(e){return {go:'#/backup',msg:'That version cannot be opened. Nothing was changed.'}}},
+  async resolve(f){const c=SY.conflict;if(f.w==='mine'){SY.cfg.sha=c.remote.sha;saveCfg()}else{await kvSet('pre-restore',await vEncode(S));S=c.state;V.hdr=JSON.parse(c.remote.text).hdr;SY.cfg.sha=c.remote.sha;saveCfg()}
+    SY.conflict=null;SY.state='pending';return {go:'#/',msg:f.w==='mine'?"Kept this computer's version.":'Using the cloud copy.'}},
+};
+const NOCOMMIT=new Set(['restore_file','snap']);
+// ================= import from files (read on this computer only; nothing is uploaded) =================
+const IMP={step:'pick',sheets:[],blocks:[],sheet:0,hdr:true,map:{},kind:'appts',mode:'table',year:new Date().getFullYear(),entries:[],past:'Completed',name:'',summary:null,err:''};
+const cs=v=>v==null?'':String(v).trim();
+const colIdx=ref=>{const m=ref.match(/^[A-Z]+/);if(!m)return 0;let n=0;for(const ch of m[0])n=n*26+ch.charCodeAt(0)-64;return n-1};
+async function unzip(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('not a zip');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};
+  for(let i=0;i<n;i++){if(dv.getUint32(p,true)!==0x02014b50)break;const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+    files[td.decode(u.subarray(p+46,p+46+nl))]={method,csize,lho};p+=46+nl+xl+cl}
+  return {get:async name=>{const f=files[name];if(!f)return null;const start=f.lho+30+dv.getUint16(f.lho+26,true)+dv.getUint16(f.lho+28,true),data=u.subarray(start,start+f.csize);
+    if(f.method===0)return td.decode(data);const ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(data);w.close();return td.decode(await new Response(ds.readable).arrayBuffer())}}}
+const xml=s=>new DOMParser().parseFromString(s,'application/xml');
+async function parseXlsx(buf){
+  const z=await unzip(buf),ss=[];const sst=await z.get('xl/sharedStrings.xml');
+  if(sst)xml(sst).querySelectorAll('si').forEach(si=>ss.push([...si.querySelectorAll('t')].map(t=>t.textContent).join('')));
+  const wb=xml(await z.get('xl/workbook.xml')),rels=xml(await z.get('xl/_rels/workbook.xml.rels')),rid={};
+  rels.querySelectorAll('Relationship').forEach(r=>rid[r.getAttribute('Id')]=r.getAttribute('Target'));const out=[];
+  for(const sh of wb.querySelectorAll('sheet')){let t=rid[sh.getAttribute('r:id')];if(!t)continue;t=t.replace(/^\//,'');const x=await z.get(t.startsWith('xl/')?t:'xl/'+t);if(!x)continue;const rows=[];
+    xml(x).querySelectorAll('row').forEach(r=>{const row=[];r.querySelectorAll('c').forEach(c=>{const ty=c.getAttribute('t'),vv=c.querySelector('v');let v='';
+      if(ty==='s')v=ss[+vv.textContent]??'';else if(ty==='inlineStr')v=[...c.querySelectorAll('t')].map(q=>q.textContent).join('');else if(vv){v=vv.textContent;if(ty!=='str'&&v!==''&&!isNaN(+v))v=+v}
+      row[colIdx(c.getAttribute('r')||'')]=v});rows.push(Array.from(row,q=>q??''))});out.push({name:sh.getAttribute('name'),rows})}
+  return out}
+async function parseDocx(buf){
+  const z=await unzip(buf),x=xml(await z.get('word/document.xml')),body=x.getElementsByTagName('w:body')[0]||x.documentElement;
+  const ptext=p=>{let s='';for(const n of p.getElementsByTagName('*')){const l=n.localName;if(l==='t')s+=n.textContent;else if(l==='tab'&&n.parentNode.localName==='r')s+='\t';else if(l==='br'||l==='cr')s+='\n'}return s};
+  const blocks=[],sheets=[];
+  for(const ch of body.children){
+    if(ch.localName==='p')blocks.push({type:'p',text:ptext(ch)});
+    else if(ch.localName==='tbl'){const rows=[];for(const tr of ch.children){if(tr.localName!=='tr')continue;const cells=[];for(const tc of tr.children)if(tc.localName==='tc')cells.push([...tc.children].filter(c=>c.localName==='p').map(ptext).join('\n'));rows.push(cells)}
+      blocks.push({type:'tbl',rows});sheets.push({name:'Table '+(sheets.length+1),rows:rows.map(r=>r.map(c=>c.replace(/\n/g,' ')))})}}
+  return {sheets,blocks}}
+function parseCsv(t,d){const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===d){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';rows.push(row);row=[]}else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()!==''))}
+function textToData(t,isCsv){
+  const first=t.split(/\r?\n/).find(l=>l.trim())||'';const d=first.includes('\t')?'\t':(isCsv?(first.split(';').length>first.split(',').length?';':','):null);
+  const lines=t.split(/\r?\n/);const tabbed=lines.filter(l=>l.includes('\t')).length>0.6*lines.filter(l=>l.trim()).length;
+  if(d&&(isCsv||tabbed)){const rows=parseCsv(t,d);return {sheets:[{name:'Data',rows}],blocks:[]}}
+  return {sheets:[],blocks:lines.map(l=>({type:'p',text:l}))}}
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const vd=(y,mo,d)=>{const t=new Date(y,mo-1,d);return t.getFullYear()===y&&t.getMonth()===mo-1&&t.getDate()===d?`${y}-${pad(mo)}-${pad(d)}`:null};
+const WKD='(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\\.?,?\\s*';
+const DATE_RES=[[/(\d{4})-(\d{1,2})-(\d{1,2})/,m=>[+m[1],+m[2],+m[3]]],[/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/,(m,y)=>{let yy=m[3]?+m[3]:y;if(yy<100)yy+=2000;return [yy,+m[1],+m[2]]}],
+  [/\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s*(\d{4}))?/,(m,y)=>{const mo=MON[m[1].slice(0,3).toLowerCase()];return mo?[m[3]?+m[3]:y,mo,+m[2]]:null}],
+  [/\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?(?:,?\s*(\d{4}))?/,(m,y)=>{const mo=MON[m[2].slice(0,3).toLowerCase()];return mo?[m[3]?+m[3]:y,mo,+m[1]]:null}]];
+function extractDate(line,year){for(const [re,f] of DATE_RES){const m=line.match(re);if(!m)continue;const r=f(m,year);if(!r)continue;const d=vd(...r);if(d)return {date:d,rest:(line.slice(0,m.index)+' '+line.slice(m.index+m[0].length)).replace(new RegExp('^\\s*'+WKD,'i'),' ')}}return null}
+function parseDate(v,year){if(v===''||v==null)return null;
+  if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5);return vd(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
+  const r=extractDate(String(v),year);return r?r.date:null}
+const h24=(h,ap)=>{ap=(ap||'').replace(/\./g,'').toLowerCase();if(ap==='pm'&&h<12)return h+12;if(ap==='am'&&h===12)return 0;if(!ap&&h>=1&&h<=5)return h+12;return h};
+const TIME_RE=/(\d{1,2})(?::(\d{2}))?\s*([ap]\.?m\.?)?(?:\s*(?:-|–|—|to)\s*(\d{1,2})(?::(\d{2}))?\s*([ap]\.?m\.?)?)?/i;
+function timeFrom(m){const ap1=m[3]||m[6];let h1=+m[1];let s=h24(h1,ap1)*60+(+m[2]||0);if(!m[3]&&m[6]&&/p/i.test(m[6])&&h1===11&&+m[4]===12)s=11*60+(+m[2]||0);
+  let dur=null;if(m[4]){let e=h24(+m[4],m[6]||m[3])*60+(+m[5]||0);if(e<=s)e+=720;if(e-s>0&&e-s<=240)dur=e-s}return {start:s,dur}}
+function parseTimeCell(v){if(v===''||v==null)return null;
+  if(typeof v==='number'){if(v>0&&v<1)return {start:Math.round(v*1440),dur:null};if(Number.isInteger(v)&&v>=1&&v<=23)return {start:h24(v)*60,dur:null};return null}
+  const m=String(v).trim().match(TIME_RE);return m?timeFrom(m):null}
+const FLAGS={backup:/\b(back[- ]?up|b\/u)\b/i,tele:/\b(tele(?:therapy|health)?|zoom|video|virtual|phone)\b/i,cancel:/\b(cancel+ed|cxl|cx)\b/i,noshow:/\bno[- ]?show\b/i};
+function stripFlags(t){const f={};for(const k in FLAGS)if(FLAGS[k].test(t)){f[k]=true;t=t.replace(FLAGS[k],' ')}return {t,f}}
+const cleanName=s=>s.replace(/[()\[\]{}*#_]/g,' ').replace(/^[\s,;:.\-–—]+|[\s,;:.\-–—]+$/g,'').replace(/\s+/g,' ');
+const normName=s=>{s=cleanName(String(s)).toLowerCase();if(s.includes(',')){const [a,b]=s.split(',');s=(b.trim()+' '+a.trim()).trim()}return s.replace(/[.,]/g,'').replace(/\s+/g,' ')};
+function matchPatient(name){const n=normName(name);if(!n)return null;const all=S.patients.filter(p=>p.active!==0);
+  let m=all.find(p=>normName(p.name)===n);if(m)return m;
+  const toks=n.split(' ');if(toks.length===1){const c=all.filter(p=>normName(p.name).split(' ').includes(n));if(c.length===1)return c[0]}return null}
+function textEntries(blocks,year0){
+  const out=[];let year=year0,month=null,cur=null;
+  const proc=raw=>{let line=raw.replace(/\s+/g,' ').trim();if(!line)return;
+    const mh=line.match(/^([A-Za-z]{3,9})\.?,?\s+(\d{4})$/);if(mh&&MON[mh[1].slice(0,3).toLowerCase()]){month=MON[mh[1].slice(0,3).toLowerCase()];year=+mh[2];return}
+    let ed=extractDate(line,year);if(ed){cur=ed.date;line=ed.rest}
+    const AP='(?:am|pm|a\\.m\\.|p\\.m\\.)',N='\\d{1,2}(?::\\d{2})?',SEP='\\s*(?:-|–|—|to)\\s*';
+    let start=null,dur=null,m=line.match(new RegExp(N+'\\s*'+AP+'?'+SEP+N+'\\s*'+AP+'|\\d{1,2}:\\d{2}\\s*'+AP+'?(?:'+SEP+N+'\\s*'+AP+'?)?|\\d{1,2}\\s*'+AP,'i'));
+    if(m){const tm=line.slice(m.index,m.index+m[0].length).match(TIME_RE);const t=timeFrom(tm);start=t.start;dur=t.dur;line=line.slice(0,m.index)+' '+line.slice(m.index+m[0].length)}
+    else{const b=line.match(/^(\d{1,2})\s+(?=[A-Za-z])/);if(b&&cur){start=h24(+b[1])*60;line=line.slice(b[0].length)}}
+    const fl=stripFlags(line);let name=cleanName(fl.t.replace(new RegExp('\\b'+WKD,'gi'),' ').replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\b/gi,' '));
+    if(name.length<2||/^\d+$/.test(name))return;if(start==null&&!ed)return;if(start==null&&ed&&!/[A-Za-z]{2}/.test(name))return;
+    out.push({include:true,type:'appt',name,date:cur||'',time:start==null?'':hhmm(start),minutes:dur||'',mode:fl.f.tele?'Teletherapy':'In person',status:fl.f.cancel?'Canceled':fl.f.noshow?'No-show':'',role:fl.f.backup?'Backup':'Primary',src:raw.trim().slice(0,60)})};
+  for(const b of blocks){
+    if(b.type==='p')b.text.split('\n').forEach(proc);
+    else for(const row of b.rows)for(const cell of row){const lines=cell.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)continue;
+      if(/^\d{1,2}$/.test(lines[0])&&month){cur=vd(year,month,+lines[0]);lines.shift()}lines.forEach(proc)}}
+  return out}
+const SYN={first:/first/i,last:/last|surname|family/i,name:/^(patient|client|name|full name)/i,phone:/phone|cell|mobile|\btel\b/i,fee:/fee|rate|charge|price|cost/i,date:/date|\bday\b/i,time:/time|start|when/i,minutes:/min|dur|length/i,place:/place|mode|where|location|type|format/i,status:/status|result|attend|outcome/i,amount:/paid|payment|amount|received/i,method:/method|how|via/i};
+const FIELDS=[['name','Patient name'],['first','First name'],['last','Last name'],['phone','Phone'],['fee','Usual fee'],['date','Date'],['time','Time'],['minutes','Minutes'],['place','In person / teletherapy'],['status','Status'],['amount','Amount paid'],['method','How paid']];
+function guessMap(rows){const hdr=(rows[0]||[]).map(cs),used=new Set(),map={};for(const f in SYN){const i=hdr.findIndex((h,j)=>!used.has(j)&&SYN[f].test(h));if(i>=0){map[f]=i;used.add(i)}}return map}
+const guessKind=m=>m.date!=null&&m.time!=null?'appts':(m.amount!=null&&m.date!=null?'payments':'patients');
+const parseMoney=v=>{if(typeof v==='number')return Math.round(v*100);const x=String(v).replace(/[$,\s]/g,'');return x===''||isNaN(+x)?null:Math.round(+x*100)};
+function tableEntries(){
+  const sh=IMP.sheets[IMP.sheet];if(!sh)return [];const rows=sh.rows.slice(IMP.hdr?1:0),M=IMP.map,g=(r,f)=>M[f]==null?'':r[M[f]],out=[];
+  for(const r of rows){let name=M.name!=null?cs(g(r,'name')):(cs(g(r,'first'))+' '+cs(g(r,'last'))).trim();if(M.name!=null&&M.first!=null&&M.last!=null&&!name)name=(cs(g(r,'first'))+' '+cs(g(r,'last'))).trim();
+    if(!name&&!r.some(x=>cs(x)))continue;const fl=stripFlags(name);name=cleanName(fl.t);
+    if(IMP.kind==='patients'){const fee=parseMoney(g(r,'fee'));out.push({include:!!name,type:'patient',name,phone:cs(g(r,'phone')),fee:fee==null?'':fee/100})}
+    else if(IMP.kind==='appts'){const d=parseDate(g(r,'date'),IMP.year),t=parseTimeCell(g(r,'time')),pl=cs(g(r,'place')),stx=cs(g(r,'status')),mins=parseInt(cs(g(r,'minutes')))||(t&&t.dur)||'';
+      out.push({include:!!name,type:'appt',name,date:d||'',time:t?hhmm(t.start):'',minutes:mins,mode:(FLAGS.tele.test(pl)||fl.f.tele)?'Teletherapy':'In person',status:stx||(fl.f.cancel?'Canceled':fl.f.noshow?'No-show':''),role:fl.f.backup||/back/i.test(stx)?'Backup':'Primary',src:r.map(cs).join(' | ').slice(0,60)})}
+    else{const a=parseMoney(g(r,'amount')),d=parseDate(g(r,'date'),IMP.year),mt=cs(g(r,'method'));out.push({include:!!name&&a>0,type:'payment',name,date:d||'',amount:a==null?'':a/100,method:/zelle/i.test(mt)?'Zelle':/venmo/i.test(mt)?'Venmo':/money/i.test(mt)?'Money order':/cash/i.test(mt)?'Cash':'Check'})}}
+  return out}
+const blocksFromSheet=()=>{const sh=IMP.sheets[IMP.sheet];return sh?sh.rows.map(r=>({type:'p',text:r.map(cs).join('  ')})):[]};
+function impBuild(){IMP.entries=IMP.mode==='text'?textEntries(IMP.blocks.length?IMP.blocks:blocksFromSheet(),IMP.year):tableEntries()}
+function impSheetSetup(){const sh=IMP.sheets[IMP.sheet];if(!sh)return;IMP.map=guessMap(sh.rows);IMP.kind=guessKind(IMP.map)}
+function impStart(res,name){IMP.sheets=res.sheets;IMP.blocks=res.blocks;IMP.name=name;IMP.step='review';IMP.err='';IMP.summary=null;
+  let best=0;IMP.sheets.forEach((sh,i)=>{if(sh.rows.length*(sh.rows[0]||[]).length>IMP.sheets[best].rows.length*(IMP.sheets[best].rows[0]||[]).length)best=i});IMP.sheet=best;
+  if(IMP.sheets.length){impSheetSetup();const hits=Object.keys(IMP.map).length;IMP.mode=hits>=2?'table':'text'}else IMP.mode='text';
+  impBuild();render()}
+async function impLoadFile(file){
+  IMP.err='';const n=file.name.toLowerCase();let res;
+  try{
+    if(/\.(xlsx|xlsm)$/.test(n))res={sheets:await parseXlsx(await file.arrayBuffer()),blocks:[]};
+    else if(/\.docx$/.test(n))res=await parseDocx(await file.arrayBuffer());
+    else if(/\.(csv|tsv|txt|text|tab)$/.test(n)||(file.type||'').startsWith('text/'))res=textToData(td.decode(await file.arrayBuffer()),/\.(csv|tsv)$/.test(n));
+    else if(/\.pages$/.test(n))throw new Error('This is a Pages file. In Pages choose File > Export To > Word, then choose that new .docx file here.');
+    else if(/\.numbers$/.test(n))throw new Error('This is a Numbers file. In Numbers choose File > Export To > Excel or CSV, then choose that file here.');
+    else if(/\.pdf$/.test(n))throw new Error('PDF files cannot be read reliably. Open the PDF, select all the text, copy it, and paste it into the box below.');
+    else if(/\.(doc|xls|rtf|odt)$/.test(n))throw new Error('Please open this file and Save As (or Export) as Word .docx or Excel .xlsx, then choose the new file. From Google Docs or Sheets use File > Download.');
+    else throw new Error('This kind of file is not supported. Save it as Word (.docx), Excel (.xlsx) or CSV, or paste the text into the box below.');
+    if(!res.sheets.length&&!res.blocks.length)throw new Error('Nothing readable was found in that file.');
+  }catch(e){IMP.err=e.message;IMP.step='pick';return render()}
+  impStart(res,file.name)}
+function impReset(){Object.assign(IMP,{step:'pick',sheets:[],blocks:[],entries:[],summary:null,err:'',name:''})}
+function impCheck(e){const errs=[],warns=[];if(!cleanName(e.name||''))errs.push('no name');
+  if(e.type==='appt'){if(!/^\d{4}-\d\d-\d\d$/.test(e.date||''))errs.push('no date');if(!e.time)errs.push('no time')}
+  if(e.type==='payment'){if(!/^\d{4}-\d\d-\d\d$/.test(e.date||''))errs.push('no date');if(!(parseFloat(e.amount)>0))errs.push('no amount')}
+  const p=e.name?matchPatient(e.name):null;if(!errs.length||e.name){if(p)warns.push('matches '+p.name);else if(e.name)warns.push('NEW patient')}
+  if(e.type==='appt'&&p&&e.date&&e.time&&S.appts.some(a=>a.patient_id===p.id&&a.start===e.date+' '+e.time))warns.push('already in calendar');
+  return {errs,warns}}
+function impPage(){
+  const I=IMP;
+  if(I.step==='done'&&I.summary){const m=I.summary;return `<h1>Import finished</h1><div class="msg good">Added ${m.np} new patients, ${m.na} appointments and ${m.npay} payments.${m.skip?` Skipped ${m.skip} (duplicates or missing details).`:''}</div>
+    ${fb('undoimport',{batch:m.batch},'Undo this import','stop','Remove everything this import added?')}<a class=btn href="#/patients">Patients</a><a class=btn href="#/month">Calendar</a><a class=btn href="#/billing">Billing</a><button data-imp=reset>Import another file</button>`}
+  if(I.step==='pick'||(!I.sheets.length&&!I.blocks.length))return `<h1>Import his existing records</h1>${I.err?`<div class="msg bad">${esc(I.err)}</div>`:''}
+    <p>Choose a file. It is read on this computer only. Nothing is uploaded, and nothing is added until you review and approve it.</p>
+    <p><input type=file id=impf accept=".xlsx,.xlsm,.docx,.csv,.tsv,.txt"></p>
+    <h2>Or paste text</h2><textarea id=impt placeholder="Paste a patient list, calendar, or typed schedule here"></textarea><br><button class=go data-imp=paste>Read the pasted text</button>
+    <h2>Which files work</h2><p class=note>Excel (.xlsx), Word (.docx), CSV and plain text work directly. From Google Docs or Sheets use File &gt; Download. From Pages or Numbers use File &gt; Export To. For a PDF, select all, copy, and paste it above. You can import several files one after another.</p>`;
+  const sh=I.sheets[I.sheet],cols=sh?(sh.rows[0]||[]).map((c,i)=>[i,cs(c)||'Column '+(i+1)]):[];
+  const opt=(arr,cur)=>arr.map(([v,l])=>`<option value="${v}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`).join('');
+  const modeBtn=(m,l)=>`<button class="${I.mode===m?'go':''}" data-imp=mode data-v=${m}>${l}</button>`;
+  let ctrl=`<div class=card><b>${esc(I.name)}</b><br>Read it as: ${I.sheets.length?modeBtn('table','A list with columns'):''}${modeBtn('text','Calendar or typed lines')}<br>
+    Year for dates that have no year: <input data-imps=year value="${I.year}" size=5 inputmode=numeric>`;
+  if(I.mode==='table'&&sh){ctrl+=`<br>${I.sheets.length>1?`Sheet: <select data-imps=sheet>${opt(I.sheets.map((s2,i)=>[i,s2.name]),I.sheet)}</select> `:''}<label><input type=checkbox data-imps=hdr ${I.hdr?'checked':''}> First row is column titles</label>
+    <br>What is in it: <select data-imps=kind>${opt([['patients','A patient list'],['appts','Appointments'],['payments','Payments received']],I.kind)}</select><table><tr>${FIELDS.filter(([f])=>I.kind==='patients'?['name','first','last','phone','fee'].includes(f):I.kind==='appts'?['name','first','last','date','time','minutes','place','status'].includes(f):['name','first','last','date','amount','method'].includes(f)).map(([f,l])=>`<td>${l}<br><select data-imps=map data-fld=${f}><option value="">(none)</option>${opt(cols,I.map[f])}</select></td>`).join('')}</tr></table>`}
+  else ctrl+=`<br><span class=note>Each line that has a time and a name becomes an appointment. Day headings like "Sunday, December 6" or a calendar grid are followed automatically.</span>`;
+  if(I.entries.some(e=>e.type==='appt'))ctrl+=`<br>Past appointments count as: <select data-imps=past>${opt([['Completed','Completed (will appear on invoices)'],['Tentative','Left for me to mark']],I.past)}</select>`;
+  ctrl+='</div>';
+  const kind=I.mode==='text'?'appts':I.kind,inp=(i,f,t='text',sz=12)=>`<input data-ie=${i} data-f=${f} type=${t} value="${esc(I.entries[i][f]??'')}" size=${sz}>`;
+  const heads={patients:['Name','Phone','Fee'],appts:['Name','Date','Time','Min','Place','Status','Role'],payments:['Name','Date','Amount','How']}[kind];
+  let nOk=0;const rows=I.entries.map((e,i)=>{const c=impCheck(e),bad=c.errs.length;const dup=c.warns.includes('already in calendar');if(e.include&&!bad&&!dup)nOk++;
+    const cells=e.type==='patient'?`<td>${inp(i,'name')}</td><td>${inp(i,'phone','text',10)}</td><td>${inp(i,'fee','text',5)}</td>`
+      :e.type==='appt'?`<td>${inp(i,'name')}</td><td>${inp(i,'date','date')}</td><td>${inp(i,'time','time')}</td><td>${inp(i,'minutes','text',3)}</td><td><select data-ie=${i} data-f=mode>${opt([['In person','In person'],['Teletherapy','Teletherapy']],e.mode)}</select></td><td>${inp(i,'status','text',9)}</td><td><select data-ie=${i} data-f=role>${opt([['Primary','Main'],['Backup','Backup']],e.role)}</select></td>`
+      :`<td>${inp(i,'name')}</td><td>${inp(i,'date','date')}</td><td>${inp(i,'amount','text',6)}</td><td>${inp(i,'method','text',8)}</td>`;
+    return `<tr><td><input type=checkbox data-ie=${i} data-f=include ${e.include&&!bad?'checked':''} ${bad?'disabled':''}></td>${cells}<td class="${bad?'warn':'note'}">${esc([...c.errs.map(x=>'Fix: '+x),...c.warns].join('; '))}</td></tr>`}).join('');
+  return `<h1>Review before importing</h1>${ctrl}<p>Found <b>${I.entries.length}</b> rows. Ready to add: <b>${nOk}</b>. Change anything that looks wrong. Untick rows you do not want.</p>
+    ${nOk?fb('importapply',{},'Add '+nOk+' to my records','go','Add these to your records? You can undo the whole import afterwards.'):''}<button data-imp=reset>Start over</button>
+    <table><tr><th></th>${heads.map(h=>'<th>'+h+'</th>').join('')}<th>Notes</th></tr>${rows||'<tr><td colspan=9>Nothing recognizable was found. Try the other way to read it, or check the column choices.</td></tr>'}</table>`}
+pages.import=impPage;
+function mapStatus(txt,date){const t=(txt||'').toLowerCase();
+  if(/cancel|cxl/.test(t))return 'Canceled';if(/no.?show|\bns\b/.test(t))return 'No-show';if(/resched/.test(t))return 'Rescheduled';
+  if(/complet|done|attend|seen|held|present/.test(t))return 'Completed';
+  return date<today()?IMP.past:'Confirmed'}
+Object.assign(acts,{
+  importapply(){
+    const batch=nid();let np=0,na=0,npay=0,skip=0;
+    const getP=(name,extra)=>{let p=matchPatient(name);if(!p){p={id:nid(),active:1,name:cleanName(name),phone:'',rate_cents:null,pref_mode:'In person',tele_ok:'Unknown',availability:'',consent:'Not recorded',imp:batch};S.patients.push(p);np++}return p};
+    for(const e of IMP.entries){if(!e.include)continue;const c=impCheck(e);if(c.errs.length){skip++;continue}
+      if(e.type==='patient'){const had=!!matchPatient(e.name);const p=getP(e.name);if(!p.phone&&e.phone)p.phone=String(e.phone);const f=parseMoney(e.fee);if(f&&p.rate_cents==null&&f!==S.settings.default_rate_cents)p.rate_cents=f;if(had)skip++}
+      else if(e.type==='appt'){const p=getP(e.name),start=e.date+' '+e.time;if(S.appts.some(a=>a.patient_id===p.id&&a.start===start)){skip++;continue}
+        const primary=S.appts.some(a=>a.start===start&&a.role==='Primary'&&ACTIVE.includes(a.status));
+        S.appts.push({id:nid(),patient_id:p.id,start,minutes:parseInt(e.minutes)||45,mode:e.mode,status:mapStatus(e.status,e.date),role:(e.role==='Backup'||primary)?'Backup':'Primary',told:0,tele_offered:0,imp:batch});na++}
+      else{const p=getP(e.name),a=parseMoney(e.amount);if(!(a>0)){skip++;continue}S.payments.push({id:nid(),patient_id:p.id,date:e.date,amount_cents:a,method:e.method||'Check',imp:batch});npay++}}
+    log('import',batch,JSON.stringify({np,na,npay}));IMP.summary={np,na,npay,skip,batch};IMP.step='done';IMP.sheets=[];IMP.blocks=[];IMP.entries=[];
+    return {go:'#/import',msg:'Import finished.'}},
+  undoimport(f){const b=+f.batch;const ap=S.appts.filter(a=>a.imp===b);if(ap.some(a=>invoiced(a.id)))return {go:'#/import',msg:'BLOCKED: some imported visits are already on an invoice.'};
+    S.appts=S.appts.filter(a=>a.imp!==b);S.payments=S.payments.filter(p=>p.imp!==b);
+    const keep=new Set([...S.appts.map(a=>a.patient_id),...S.collaterals.map(c=>c.patient_id),...S.payments.map(p=>p.patient_id),...S.invoices.map(i=>i.patient_id)]);
+    S.patients=S.patients.filter(p=>p.imp!==b||keep.has(p.id));log('undo import',b);IMP.summary=null;impReset();return {go:'#/import',msg:'Import undone.'}}
+});
+document.addEventListener('change',async ev=>{const t=ev.target;
+  if(t.id==='impf'&&t.files[0]){await impLoadFile(t.files[0]);return}
+  if(t.dataset&&t.dataset.ie!=null){const e=IMP.entries[+t.dataset.ie];e[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;render();return}
+  if(t.dataset&&t.dataset.imps){const k=t.dataset.imps;
+    if(k==='year')IMP.year=parseInt(t.value)||IMP.year;else if(k==='sheet'){IMP.sheet=+t.value;impSheetSetup()}else if(k==='hdr')IMP.hdr=t.checked;else if(k==='kind')IMP.kind=t.value;else if(k==='past')IMP.past=t.value;
+    else if(k==='map'){IMP.map[t.dataset.fld]=t.value===''?undefined:+t.value}
+    if(k!=='past')impBuild();render()}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-imp]');if(!b)return;const a=b.dataset.imp;
+  if(a==='paste'){const t=document.getElementById('impt').value;if(!t.trim()){IMP.err='Paste some text first.';return render()}impStart(textToData(t,false),'pasted text')}
+  else if(a==='reset'){impReset();render()}
+  else if(a==='mode'){IMP.mode=b.dataset.v;impBuild();render()}});
+   // these replace S themselves and then save
+async function run(act,f){
+  let r;try{r=await acts[act](f)}catch(e){flash='Please check what you typed and try again. Nothing was changed.';return render()}
+  if(r.confirm){pending={act,f};location.hash='#/confirm';flash='';window._confirmText=r.confirm;return render()}
+  commit();flash=r.msg||'';if(r.go)location.hash=r.go;render();
+}
+
+// ================= routing / render =================
+function route(){const h=location.hash.slice(1)||'/';const [p,qs]=h.split('?');const q=Object.fromEntries(new URLSearchParams(qs||''));return [p,q]}
+async function render(){
+  document.body.style.zoom=zoom;
+  if(!S){return renderFront()}
+  if(window._snapsAt!==1){window._snaps=(await kvGet('snaps'))||[];window._snapsAt=1}
+  const [p,q]=route();let body;
+  if(SY.cfg&&p==='/backup'&&Date.now()-SY.cAt>3000){SY.cAt=Date.now();loadCommits().then(()=>{if(S&&location.hash.startsWith('#/backup'))render()})}
+  try{
+    if(SY.conflict)body=conflictPage();
+    else if(p==='/confirm'&&pending)body=`<h1>Please confirm</h1><div class="msg bad">${esc(window._confirmText)}</div><button class=go data-yes>Yes, continue</button><a class=btn href="#/">No, go back</a>`;
+    else if(p==='/recovery'&&pendingRk)body=recoveryPage();
+    else{const fn={'/':'today','/month':'month','/week':'week','/day':'day','/sunday':'sunday','/patients':'patients','/patient':'patient','/collateral':'collateral','/billing':'billing','/invoice':'invoice','/history':'history','/draft':'draft','/backup':'backup','/import':'import'}[p];
+      body=fn?pages[fn](q):'<h1>Not found</h1><a class=btn href="#/">Home</a>'}
+    if(mustChange&&p!=='/recovery')body=`<div class="msg bad">Please choose a new password now (Backup page).</div>`+body;
+  }catch(e){body='<h1>Something went wrong</h1><p>Nothing was lost. Go back and try again.</p><a class=btn href="#/">Home</a>'}
+  $app.innerHTML=shell(body);showSync();
+}
+const recoveryPage=()=>`<h1>Your recovery key</h1><div class="card" style="border:3px dashed var(--sun);text-align:center"><span class=big style="letter-spacing:2px">${esc(pendingRk)}</span></div><p>Print this page and keep the paper somewhere safe, away from the computer. If you ever forget your password, this key opens your data. <b>Without the password and this key, nobody can open your data.</b></p><button onclick="print()">Print</button><button class=go data-rkdone>I have saved it. Continue</button>`;
+function renderFront(msg=''){
+  const fl=msg?`<div class="msg bad">${esc(msg)}</div>`:'';
+  const head=`<div class=logo><svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><defs><linearGradient id="lgSf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f29b4b"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="#0f4c5c"/><path d="M8 40a24 24 0 0 1 48 0z" fill="url(#lgSf)"/><g stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M32 8v5M14 15l3.5 3.5M50 15l-3.5 3.5M6 31h5M53 31h5"/></g><path d="M6 42h52M12 48h40M20 54h24" stroke="#bfe3e0" stroke-width="3" stroke-linecap="round"/></svg></div><div class=name>New Horizons</div><div class=tag>Practice Assistant</div>`;
+  const helper=`<details class=adv><summary>Setting up a new computer? (for your helper)</summary><h2>Restore from a backup file</h2><form data-front=adopt>Backup file<br><input type=file id=af accept=".pav"><br>Its password or recovery key<br><input type=password name=secret><br><button>Restore my data</button></form><h2>Connect to your cloud copy</h2>${connectForm('data-front=connect')}</details>`;
+  if(window._hasVault===false) $app.innerHTML=`<main class=auth>${head}${fl}<form data-front=setup class=main><h1 style="margin-top:0">Welcome</h1><p>Let's choose a password. You will type it each time you open the program. Write it down and keep it somewhere safe.</p>Password (8 or more characters)<br><input type=password name=pw autocomplete=new-password style="width:100%"><br>Type it again<br><input type=password name=pw2 autocomplete=new-password style="width:100%"><br><button class=go style="width:100%;margin-top:14px">Create my password</button></form>${helper}</main>`;
+  else $app.innerHTML=`<main class=auth>${head}${fl}<form data-front=login class=main><h1 style="margin-top:0">Welcome back</h1>Password<br><input type=password name=pw autofocus autocomplete=current-password style="width:100%"><br><button class=go style="width:100%;margin-top:14px">Open</button><p class=note>Forgot it? Type your recovery key instead.</p></form>${helper}</main>`;
+}
+async function enter(st){S=st;await vCheckPw('');scheduleSave();pending=null;if(!location.hash||location.hash==='#/confirm')location.hash='#/';render();resetIdle()}
+function lock(){if(typeof IMP!=='undefined'){IMP.sheets=[];IMP.blocks=[];IMP.entries=[];IMP.summary=null;IMP.step='pick'}S=null;V.dek=null;V.hdr=null;window._snapsAt=0;clearTimeout(idleT);render()}
+function resetIdle(){clearTimeout(idleT);idleT=setTimeout(lock,10*60*1000)}
+
+document.addEventListener('submit',async ev=>{
+  const form=ev.target;ev.preventDefault();
+  if(form.dataset.front){const f=F(new FormData(form));
+    if(Date.now()<lockedUntil)return renderFront('Too many tries. Wait a minute.');
+    try{
+      if(form.dataset.front==='connect'){SY.cfg={owner:f.owner.trim(),repo:f.repo.trim(),token:f.token.trim(),sha:null,api:window.PA_API};
+        const r=await remoteGet();if(!r){SY.cfg=null;return renderFront('Nothing was found in that cloud folder.')}
+        await kvSet('cur',r.text);try{localStorage.setItem('pa_cur',r.text)}catch(e){}SY.cfg.sha=r.sha;saveCfg();setDirty(false);window._hasVault=true;return renderFront('Connected. Type your password to open your data.')}
+      if(form.dataset.front==='setup'){if(f.pw.length<8||f.pw!==f.pw2)return renderFront('Passwords must match and have 8 or more characters.');
+        pendingRk=await vCreate(f.pw);S=newState();window._hasVault=true;scheduleSave();await saveChain;location.hash='#/recovery';render();resetIdle();return}
+      if(form.dataset.front==='login'){const blob=JSON.parse(await loadBlob());await vUnlock(f.pw,blob);let st;try{st=await vDecode(blob_text(blob))}catch(e){const prev=await kvGet('prev');st=await vDecode(prev)}
+        mustChange=!(await vCheckPw(f.pw));fails=0;S=st;pending=null;location.hash='#/';render();resetIdle();startSync();return}
+      if(form.dataset.front==='adopt'){const file=document.getElementById('af').files[0];if(!file)return renderFront('Choose the backup file first.');const text=await file.text();const blob=JSON.parse(text);
+        await vUnlock(f.secret,blob);const st=await vDecode(text);mustChange=!(await vCheckPw(f.secret));window._hasVault=true;S=st;scheduleSave();location.hash='#/';render();resetIdle();return}
+    }catch(e){if(form.dataset.front==='connect'&&!window._hasVault)SY.cfg=null;fails++;if(fails>=5){fails=0;lockedUntil=Date.now()+60000}await new Promise(r=>setTimeout(r,1000));return renderFront('That did not work. Check the password (or file) and try again.')}
+  }
+  if(form.dataset.act){if(form.dataset.confirm&&!confirm(form.dataset.confirm))return;resetIdle();await run(form.dataset.act,F(new FormData(form)))}
+});
+const blob_text=b=>JSON.stringify(b);
+document.addEventListener('click',ev=>{
+  const t=ev.target;resetIdle();
+  if(t.closest('[data-lock]')){ev.preventDefault();lock()}
+  if(t.closest('[data-yes]')&&pending){const p=pending;pending=null;run(p.act,{...p.f,ack:'1'})}
+  if(t.closest('[data-rkdone]')){pendingRk=null;location.hash='#/';render()}
+});
+window.addEventListener('hashchange',()=>{if(S)render()});
+window.addEventListener('keydown',resetIdle);
+window.addEventListener('beforeunload',e=>{if(S&&!SY.cfg&&S.changes>0&&(backupAgeHours()===null||backupAgeHours()>24)){e.preventDefault();e.returnValue=''}});
+
+// ================= self tests (open this file with #selftest at the end of the address) =================
+async function runTests(){
+  const out=[];const T=async(n,f)=>{try{await f();out.push([n,true])}catch(e){out.push([n,false,String(e&&e.message||e)])}};const eq=(a,b,m='')=>{if(a!==b)throw new Error(`${m} expected ${b} got ${a}`)};
+  const fresh=()=>{S=newState();['A','B','C','D','E'].forEach(n=>S.patients.push({id:nid(),active:1,name:'Test '+n,phone:'',rate_cents:null,pref_mode:'In person',tele_ok:'Yes',availability:'',consent:'Yes'}));S.settings.default_rate_cents=20000};
+  const ids=()=>S.patients.map(p=>p.id);
+  await T('four per slot then block',()=>{fresh();const s='2026-12-20 10:00',[a,b,c,d,e]=ids();eq(!!addAppt(a,s,45,'In person','Primary').id,true);[b,c,d].forEach(x=>eq(!!addAppt(x,s,45,'In person','Backup').id,true));eq(addAppt(e,s,45,'In person','Backup').id,null)});
+  await T('backup overlap ok, accidental primary overlap warns',()=>{fresh();const [a,b,c]=ids();addAppt(a,'2026-12-20 10:00',60,'In person','Primary');eq(addAppt(b,'2026-12-20 10:00',60,'In person','Backup').msg,'');eq(addAppt(c,'2026-12-20 10:30',60,'In person','Primary').msg.startsWith('WARNING'),true)});
+  await T('only completed billed, no duplicates, tele conversion',()=>{fresh();const [a]=ids();const x=addAppt(a,'2026-12-06 09:00',45,'In person','Primary').id,y=addAppt(a,'2026-12-13 09:00',45,'In person','Primary').id,z=addAppt(a,'2026-12-20 09:00',45,'In person','Primary').id;
+    setStatus(x,'Completed');setMode(x,'Teletherapy');setStatus(y,'Canceled');setStatus(z,'No-show');const i=generateInvoice(a,'2026-12');generateInvoice(a,'2026-12');generateInvoice(a,'2026-12');eq(invoiceTotal(i),20000);eq(S.lines.length,1)});
+  await T('rate change does not alter issued invoice; edits blocked',()=>{fresh();const [a]=ids();const x=addAppt(a,'2026-12-06 09:00',45,'In person','Primary').id;setStatus(x,'Completed');const i=generateInvoice(a,'2026-12');approveInvoice(i);P(a).rate_cents=99900;eq(invoiceTotal(i),20000);eq(setStatus(x,'Canceled').startsWith('BLOCKED'),true);eq(moveAppt(x,'2026-12-07 09:00').startsWith('BLOCKED'),true)});
+  await T('collateral rules',()=>{fresh();eq(collateralState('Writing',15).startsWith('Not billable'),true);eq(collateralState('Reading',60).startsWith('Not billable'),true);eq(collateralState('Writing',16),'Billable once you approve');eq(collateralState('Reading and writing',30).includes('REVIEW'),true);
+    const [a]=ids();const r=addCollateral(a,'2026-12-10','Writing',20);eq(generateInvoice(a,'2026-12'),null);eq(approveCollateral(r.id),'');eq(invoiceTotal(generateInvoice(a,'2026-12')),20000);const r2=addCollateral(a,'2026-12-11','Reading',90);eq(approveCollateral(r2.id)!=='',true)});
+  await T('partial payment and credit',()=>{fresh();const [a]=ids();['06','13'].forEach(d=>{const x=addAppt(a,`2026-12-${d} 09:00`,45,'In person','Primary').id;setStatus(x,'Completed')});approveInvoice(generateInvoice(a,'2026-12'));
+    recordPayment(a,'2026-12-30',15000,'Check');eq(balance(a),25000);recordPayment(a,'2026-12-31',30000,'Zelle');eq(balance(a),-5000)});
+  await T('undo',()=>{fresh();const [a]=ids();const x=addAppt(a,'2026-12-06 09:00',45,'In person','Primary').id;setStatus(x,'Arrived');undoLast();eq(A(x).status,'Tentative')});
+  await T('recurring, free windows, sunday suggestions',()=>{fresh();const [a,b]=ids();const r=addRecurring(a,'2026-12-06 09:00',45,'In person','Primary',7,4);eq(r.made,4);eq(r.notes.length,0);eq(freeWindows('2026-12-06')[0].join('-'),'06:00-09:00');
+    addAppt(b,'2026-12-06 09:00',45,'In person','Backup');setStatus(S.appts[0].id,'No-show');const v=sundayView('2026-12-06');eq(v.suggestions.some(s=>s.includes('activate a backup')),true);eq(v.awaiting_tele.length,1);teleOffered(S.appts[0].id);eq(sundayView('2026-12-06').awaiting_tele.length,0)});
+  await T('adjustment and remove line only on draft',()=>{fresh();const [a]=ids();const x=addAppt(a,'2026-12-06 09:00',45,'In person','Primary').id;setStatus(x,'Completed');const i=generateInvoice(a,'2026-12');eq(addAdjustment(i,'Courtesy',-5000),'');eq(invoiceTotal(i),15000);
+    const ln=S.lines.find(l=>l.appt_id===x).id;eq(removeLine(ln),'');eq(generateInvoice(a,'2026-12'),i);eq(invoiceTotal(i),15000);approveInvoice(i);eq(addAdjustment(i,'x',1).startsWith('BLOCKED'),true);eq(removeLine(ln).startsWith('BLOCKED'),true)});
+  window.PA_ITER=1000;
+  await T('encryption: no readable names on disk, round trip',async()=>{fresh();S.patients[0].name='Zzyzx Unique';await vCreate('first-password');const b=await vEncode(S);eq(b.includes('Zzyzx'),false);const back=await vDecode(b);eq(back.patients[0].name,'Zzyzx Unique')});
+  await T('wrong password, recovery key, password change',async()=>{fresh();const rk=await vCreate('first-password');const b=JSON.parse(await vEncode(S));V.dek=null;
+    let bad=0;for(const w of ['wrong','first-passwor','']){try{await vUnlock(w,b)}catch(e){bad++}}eq(bad,3);await vUnlock(rk.toLowerCase(),b);eq(!!V.dek,true);await vSetPassword('second-password');const b2=JSON.parse(await vEncode(S));V.dek=null;
+    await vUnlock('second-password',b2);let old=false;try{await vUnlock('first-password',b2)}catch(e){old=true}eq(old,true)});
+  await T('tampered file is refused',async()=>{fresh();await vCreate('first-password');const b=JSON.parse(await vEncode(S));const c=unb(b.c);c[5]^=1;b.c=b64(c);let bad=false;try{await vDecode(JSON.stringify(b))}catch(e){bad=true}eq(bad,true)});
+  S=null;V.dek=null;V.hdr=null;return out;
+}
+
+// ================= start =================
+(async()=>{
+  if(location.hash==='#selftest'){const r=await runTests();window.TEST_RESULT=r;$app.innerHTML='<main><h1>Self test</h1>'+r.map(x=>`<p>${x[1]?'PASS':'<b class=warn>FAIL</b>'} ${esc(x[0])} ${esc(x[2]||'')}</p>`).join('')+`<h2>${r.filter(x=>x[1]).length} of ${r.length} passed</h2></main>`;return}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  loadCfg();window._hasVault=!!(await loadBlob());render();
+})();
+</script></body></html>
