@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex">
-<title>New Horizons - Practice Assistant</title><meta name="theme-color" content="#0f4c5c"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%230f4c5c'/><path d='M8 40a24 24 0 0 1 48 0z' fill='%23f29b4b'/><path d='M6 44h52M14 51h36' stroke='%23bfe3e0' stroke-width='4' stroke-linecap='round'/></svg>">
+<title>New Horizons - Practice Management</title><meta name="theme-color" content="#0f4c5c"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%230f4c5c'/><path d='M8 40a24 24 0 0 1 48 0z' fill='%23f29b4b'/><path d='M6 44h52M14 51h36' stroke='%23bfe3e0' stroke-width='4' stroke-linecap='round'/></svg>">
 <style>
 :root{--ink:#17252b;--soft:#5b6b72;--brand:#0f4c5c;--brand2:#1d7a8a;--sun:#f29b4b;--bg:#f4f7f6;--card:#fff;--line:#d9e3e1;--good:#1f7a4a;--bad:#b3261e;--warn:#9a6700}
 *{box-sizing:border-box}
@@ -36,14 +36,50 @@ details summary{cursor:pointer}.adv{margin-top:34px;background:#fff;border:1px s
 .s-Completed{background:#dcf3e5;color:#15633a}.s-Arrived,.s-Inprogress{background:#d7ecf7;color:#0b5a82}.s-Canceled,.s-Noshow{background:#fbe0dd;color:#9c2a21}.s-Tentative,.s-Backup{background:#fdf0d0;color:#7a5200}.s-Confirmed{background:#e3ecf9;color:#25498a}
 .auth{max-width:620px;margin:50px auto}.auth .logo{text-align:center;margin-bottom:6px}.auth h1{text-align:center}.auth form.main{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 28px;box-shadow:0 8px 30px rgba(15,76,92,.12)}
 .auth .name{text-align:center;color:var(--brand);font-size:30px;font-weight:700;margin-top:6px}.auth .tag{text-align:center;color:var(--soft);font-size:18px;margin-bottom:22px}
-.foot{margin-top:40px;font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.apt{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}.who{font-size:27px;font-weight:700;color:var(--brand)}details.inl{display:inline-block;vertical-align:top}details.inl[open]{display:block;margin-top:6px}.opts{padding:6px 0 0}.opts .btn,.opts button{font-size:19px;padding:9px 16px}.foot{margin-top:40px;font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:1180px){header nav{flex-wrap:wrap}}
 @media(max-width:760px){body{font-size:20px}main{padding:16px 14px}.brand{border:0;padding-right:8px}header nav a,.more summary{padding:10px 11px;font-size:19px}.tools{width:100%;justify-content:flex-end;padding-bottom:8px}}
 @media print{header,.noprint,.tools{display:none}body{font-size:16px;background:#fff}.card{box-shadow:none}}
+
+/* enterprise pass */
+:root{--ink:#16222e;--soft:#5d6b7a;--brand:#14304d;--brand2:#2563a6;--bg:#f2f5f8;--line:#dbe2ea;--sun:#e8a33d}
+body{background:var(--bg);color:var(--ink);font-size:21px}
+h1{font-size:34px;color:var(--brand);letter-spacing:-.4px;padding-bottom:14px;border-bottom:1px solid var(--line);margin:4px 0 22px}h2{font-size:24px;color:var(--brand)}
+a{color:var(--brand2)}
+.card{border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,40,64,.06);padding:18px 22px}
+.btn,button{border-radius:9px;border:1px solid #b6c3d1;color:var(--brand);box-shadow:0 1px 1px rgba(16,40,64,.05);font-weight:600;padding:11px 20px}
+.btn:hover,button:hover{background:#eaf0f7;box-shadow:0 2px 6px rgba(16,40,64,.12);transform:none}
+.go{background:var(--brand2);border-color:var(--brand2);color:#fff}.go:hover{background:#1c5189;color:#fff}.stop{border-color:#e0b4b0}
+input,select,textarea{border:1px solid #b6c3d1;border-radius:9px}input:focus,select:focus,textarea:focus{border-color:var(--brand2);box-shadow:0 0 0 4px rgba(37,99,166,.18)}
+table{border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,40,64,.05)}th{background:#eef2f7;color:#41566b;font-size:15px;letter-spacing:.8px}tr:hover td{background:#fafcfe}
+.msg{border-radius:10px;background:#fffbf0;border-color:#efdca3;border-left:5px solid var(--sun)}.hero{border-radius:14px}
+.adv{border-radius:12px}.chip{border-radius:6px;font-size:15px;letter-spacing:.3px;text-transform:uppercase;padding:3px 10px}
+.who{color:var(--brand)}.foot{border-top:1px solid var(--line)}
+.ic{flex:none;opacity:.95}
+@media(min-width:1100px){
+  header{position:fixed;left:0;top:0;bottom:0;width:264px;flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:0;gap:0;background:linear-gradient(180deg,#0e2a45,#0a2038);box-shadow:none;overflow-y:auto;z-index:20}
+  .brand{border:0;margin:0;padding:24px 18px 20px;gap:12px;border-bottom:1px solid rgba(255,255,255,.1)}.brand svg{flex:none}.brand b{font-size:23px;white-space:nowrap}.brand small{font-size:12px;letter-spacing:1.4px;white-space:nowrap}
+  header nav{flex-direction:column;flex:1 1 auto;padding:16px 12px;gap:4px;flex-wrap:nowrap}
+  header nav a,.more summary{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;font-size:20px;border-radius:9px;color:#c9d8e6}
+  header nav a:hover,.more summary:hover{background:rgba(255,255,255,.08);color:#fff}
+  header nav a.on{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 4px 0 0 var(--sun);border-radius:9px}
+  .more{width:100%}.more>div{position:static;background:transparent;box-shadow:none;padding:2px 0 6px 44px;min-width:0}.more>div a{color:#a9bdd0;font-size:18px;padding:9px 12px;font-weight:500}.more>div a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .tools{margin:0;padding:16px;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap;justify-content:flex-start}
+  .tools .pill{width:100%;text-align:center;margin-bottom:6px}.tools button{display:inline-flex;align-items:center;gap:8px;color:#dbe7f2;border-color:rgba(255,255,255,.28);background:transparent;padding:7px 14px}.tools button:hover{background:rgba(255,255,255,.1)}
+  .tools button svg{width:18px;height:18px}
+  main{margin-left:264px;max-width:1280px;padding:34px 48px 60px}
+}
+@media(max-width:1099px){header{background:#0e2a45}header nav a.on{box-shadow:inset 0 -4px 0 var(--sun)}header nav a svg,.more summary svg{display:none}.tools button svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px}}
+@media(max-width:760px){.tools{flex-wrap:wrap;justify-content:flex-start}.tools .pill{max-width:100%;flex:1 1 100%;text-align:center;font-size:16px}}
+main.auth{margin:0 auto;max-width:620px;padding:40px 20px}
+body:has(main.auth){background:linear-gradient(160deg,#0e2a45 0%,#17436b 55%,#1d6f8a 100%);min-height:100vh}
+body:has(main.auth) .auth .name{color:#fff}body:has(main.auth) .auth .tag{color:#b9d0e4}body:has(main.auth) .auth form.main{border:0;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+body:has(main.auth) .auth h1{border:0;padding:0}body:has(main.auth) .adv{background:rgba(255,255,255,.96)}body:has(main.auth) .auth .msg{background:#fff}
+@media print{main{margin:0}}
 </style></head><body><div id="app"></div>
 <script>
 'use strict';
-/* Practice Assistant. One file. No servers, no AI, nothing is sent anywhere.
+/* Practice Management. One file. No servers, no AI, nothing is sent anywhere.
    Data lives encrypted in this browser only. SYNTHETIC DATA ONLY until approved and professionally reviewed. */
 
 // ================= helpers =================
@@ -157,7 +193,7 @@ function previousBalance(iid){const i=S.invoices.find(x=>x.id===iid);
 function addAdjustment(iid,label,cents){if(S.invoices.find(x=>x.id===iid).approved)return 'BLOCKED: invoice already approved.';
   S.lines.push({id:nid(),invoice_id:iid,appt_id:null,collateral_id:null,date:today(),descr:(label||'Adjustment').slice(0,60),amount_cents:cents});log('adjustment',iid);return ''}
 function removeLine(lid){const l=S.lines.find(x=>x.id===lid);if(!l||S.invoices.find(i=>i.id===l.invoice_id).approved)return 'BLOCKED: invoice already approved.';S.lines=S.lines.filter(x=>x.id!==lid);log('remove line',lid);return ''}
-function history(n=100){return [...S.audit].reverse().slice(0,n).map(r=>{let who='';
+function historyRows(n=100){return [...S.audit].reverse().slice(0,n).map(r=>{let who='';
   if(['status','mode','move','add appt','told','tele offered'].includes(r.action)){const a=A(r.ref);if(a)who=pn(a.patient_id)+', '+a.start}
   return [r.ts.replace('T',' '),r.action+(r.undone?' (undone)':''),who]})}
 
@@ -286,52 +322,55 @@ const hid=f=>Object.entries(f).map(([k,v])=>`<input type=hidden name="${k}" valu
 const patientSel=(name='patient_id',sel)=>`<select name=${name}>${S.patients.filter(p=>p.active).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value=${p.id}${p.id===sel?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`;
 const sel=(name,opts,cur)=>`<select name=${name}>${opts.map(o=>`<option${o===cur?' selected':''}>${o}</option>`).join('')}</select>`;
 
+const IC=p=>`<svg class=ic viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON={today:IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),cal:IC('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),pts:IC('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.7 3.5 2.6 3.5 5.5"/>'),bill:IC('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>'),sun:IC('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'),more:IC('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'),lock:IC('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')};
 function shell(body,nav=true){
   let top='';
   if(nav&&S){const h=backupAgeHours();
     if(SY.cfg){if(SY.state==='error')top+='<div class="msg bad"><b>Saving to the cloud has paused.</b> Your work is still safe on this computer. <a class=btn href="#/backup">Fix it</a></div>'}
     else if((h===null||h>24)&&!location.hash.startsWith('#/backup'))top+=`<div class="msg"><b>Extra safe-keeping is not turned on yet.</b> Your work is saved on this computer. <a class=btn href="#/backup">Set it up</a></div>`}
   const cur=location.hash.split('?')[0]||'#/',on=h=>cur===h||(h==='#/month'&&/^#\/(week|day)/.test(cur))||(h==='#/patients'&&/^#\/(patient|import|collateral)/.test(cur))||(h==='#/billing'&&/^#\/invoice/.test(cur))?' class=on':'';
-  const head=nav&&S?`<header><a class=brand href="#/"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><defs><linearGradient id="lgSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f29b4b"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="#0f4c5c"/><path d="M8 40a24 24 0 0 1 48 0z" fill="url(#lgSh)"/><g stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M32 8v5M14 15l3.5 3.5M50 15l-3.5 3.5M6 31h5M53 31h5"/></g><path d="M6 42h52M12 48h40M20 54h24" stroke="#bfe3e0" stroke-width="3" stroke-linecap="round"/></svg><span><b>New Horizons</b><small>Practice Assistant</small></span></a>
-    <nav><a href="#/"${on('#/')}>Today</a><a href="#/month"${on('#/month')}>Calendar</a><a href="#/patients"${on('#/patients')}>Patients</a><a href="#/billing"${on('#/billing')}>Billing</a><a href="#/sunday"${on('#/sunday')}>Sunday</a>
-    <details class=more><summary>More &#9662;</summary><div><a href="#/history">What changed (History)</a><a href="#/backup">Safety &amp; backups</a><a href="#/import">Import records</a></div></details></nav>
-    <span class=tools><span id=sv class=pill>Saved</span><button onclick="sz(.1)" title="Bigger text">A+</button><button onclick="sz(-.1)" title="Smaller text">A-</button><button data-lock title="Lock now">&#128274; Lock</button></span></header>`:'';
+  const head=nav&&S?`<header><a class=brand href="#/"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><defs><linearGradient id="lgSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f29b4b"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="#0f4c5c"/><path d="M8 40a24 24 0 0 1 48 0z" fill="url(#lgSh)"/><g stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M32 8v5M14 15l3.5 3.5M50 15l-3.5 3.5M6 31h5M53 31h5"/></g><path d="M6 42h52M12 48h40M20 54h24" stroke="#bfe3e0" stroke-width="3" stroke-linecap="round"/></svg><span><b>New Horizons</b><small>Practice Management</small></span></a>
+    <nav><a href="#/"${on('#/')}>${ICON.today}Today</a><a href="#/month"${on('#/month')}>${ICON.cal}Calendar</a><a href="#/patients"${on('#/patients')}>${ICON.pts}Patients</a><a href="#/billing"${on('#/billing')}>${ICON.bill}Billing</a><a href="#/sunday"${on('#/sunday')}>${ICON.sun}Sunday</a>
+    <details class=more><summary>${ICON.more}More</summary><div><a href="#/history">What changed (History)</a><a href="#/backup">Safety &amp; backups</a><a href="#/import">Import records</a></div></details></nav>
+    <span class=tools><span id=sv class=pill>Saved</span><button onclick="sz(.1)" title="Bigger text">A+</button><button onclick="sz(-.1)" title="Smaller text">A-</button><button data-lock title="Lock now">${ICON.lock}Lock</button></span></header>`:'';
   const fl=flash?`<div class="msg${/^(BLOCKED|WARNING)/.test(flash)?' bad':''}">${esc(flash)}</div>`:'';flash='';
-  return `${head}<main>${fl}${top}${body}<p class=foot>New Horizons Practice Assistant helps with paperwork only. Every decision is yours. If no warning appears, that does not mean something is ethical or legal. Nothing is ever sent to anyone by this program.</p></main>`;
+  return `${head}<main>${fl}${top}${body}<p class=foot>New Horizons Practice Management helps with paperwork only. Every decision is yours. If no warning appears, that does not mean something is ethical or legal. Nothing is ever sent to anyone by this program.</p></main>`;
 }
 window.sz=d=>{zoom=Math.max(.8,Math.min(1.8,zoom+d));localStorage.pa_zoom=zoom;document.body.style.zoom=zoom};
 window.doBackup=async()=>{await downloadBackup();flash='Backup file saved to your Downloads folder. Copy it to a USB drive or cloud folder as a second copy.';render()};
 
 function apptCard(a,d){
-  const name=pn(a.patient_id),other=a.mode==='In person'?'Teletherapy':'In person',st=s=>fb('status',{id:a.id,d,status:s},s,s==='Completed'?'go':(s==='Canceled'||s==='No-show')?'stop':'');
+  const name=pn(a.patient_id),other=a.mode==='In person'?'Teletherapy':'In person',st=(x,c='')=>fb('status',{id:a.id,d,status:x},x,c);
+  const open=['Tentative','Confirmed'].includes(a.status),going=['Arrived','In progress'].includes(a.status);
   let extra='';
-  if(a.role==='Backup')extra+=`<br><span class=warn>${a.told?'Patient has been told':'Not told yet (internal only)'}</span> ${fb('told',{id:a.id,d,v:a.told?0:1},a.told?'Mark not told':'Mark patient told')}${fb('activate',{id:a.id,d},'Make main appointment')}`;
-  if(['Canceled','No-show'].includes(a.status))extra+=a.tele_offered?'<br>Teletherapy offered.':`<br>${fb('offer',{id:a.id,d},'Mark: teletherapy offered')}`;
-  return `<div class=card><b>${a.start.slice(11)}</b> &nbsp; ${esc(name)} &nbsp; ${a.minutes} min &nbsp; ${a.mode} &nbsp; (${a.role})<br><span class="chip s-${a.status.replace(/\W/g,'')}">${a.status}</span>${extra}<br>
-    ${st('Arrived')}${st('In progress')}${st('Completed')}${st('Canceled')}${st('No-show')}${st('Confirmed')}${fb('mode',{id:a.id,d,mode:other},'Switch to '+other)}
-    <a class=btn href="#/draft?id=${a.id}">Write message</a>
-    <details><summary class=btn>Move</summary><form data-act=move>${hid({id:a.id,d})}<input type=date name=nd value="${a.start.slice(0,10)}"> <input type=time name=nt value="${a.start.slice(11)}"> <button class=go>Move it</button></form></details></div>`;
+  if(a.role==='Backup')extra+=`<div class=note><b>Backup.</b> ${a.told?'Patient has been told.':'Patient has not been told (internal only).'} ${fb('told',{id:a.id,d,v:a.told?0:1},a.told?'Mark not told':'Mark patient told')}${fb('activate',{id:a.id,d},'Make this the main appointment')}</div>`;
+  if(['Canceled','No-show'].includes(a.status))extra+=a.tele_offered?'<div class=note>Teletherapy offered.</div>':`<div>${fb('offer',{id:a.id,d},'Mark: teletherapy offered')}</div>`;
+  const main=open?st('Arrived','go'):going?st('Completed','go'):'';
+  const others=['Arrived','In progress','Completed','Canceled','No-show','Confirmed'].filter(x=>x!==a.status&&!(x==='Arrived'&&open)&&!(x==='Completed'&&going)).map(x=>st(x,(x==='Canceled'||x==='No-show')?'stop':'')).join('');
+  return `<div class=card><div class=apt><b>${a.start.slice(11)}</b><span class=who>${esc(name)}</span><span class=note>${a.minutes} min &middot; ${a.mode}</span><span class="chip s-${a.status.replace(/\W/g,'')}">${a.status}</span></div>${extra}
+    <div>${main}<details class=inl><summary class=btn>More</summary><div class=opts>${others}${fb('mode',{id:a.id,d,mode:other},'Switch to '+other)}<a class=btn href="#/draft?id=${a.id}">Write message</a>
+    <details class=inl><summary class=btn>Move</summary><form data-act=move>${hid({id:a.id,d})}<input type=date name=nd value="${a.start.slice(0,10)}"> <input type=time name=nt value="${a.start.slice(11)}"> <button class=go>Move it</button></form></details></div></details></div></div>`;
 }
-const addForm=d=>`<h2>Add appointment</h2><form data-act=add>${hid({d})}Patient<br>${patientSel()}<br>Time<br><input type=time name=t value="09:00"><br>Minutes<br><input name=minutes value=45 size=4 inputmode=numeric><br>
+const addForm=d=>`<h2>Add an appointment</h2><form data-act=add>${hid({d})}Patient<br>${patientSel()}<br>Time<br><input type=time name=t value="09:00"><br>
+  <details class=inl><summary class=btn>More choices (length, place, backup, repeat)</summary><br>Minutes<br><input name=minutes value=45 size=4 inputmode=numeric><br>
   Place<br>${sel('mode',['In person','Teletherapy'])}<br>Main or backup<br>${sel('role',['Primary','Backup'])}<br>
-  Repeat<br><select name=every><option value=0>Just this once<option value=7>Every week<option value=14>Every 2 weeks<option value=28>Every 4 weeks</select> for <input name=count value=8 size=2 inputmode=numeric> times<br>
+  Repeat<br><select name=every><option value=0>Just this once<option value=7>Every week<option value=14>Every 2 weeks<option value=28>Every 4 weeks</select> for <input name=count value=8 size=2 inputmode=numeric> times</details><br>
   <button class=go>Save appointment</button></form>`;
 
 const pages={
   today(){const t=today();const rows=S.appts.filter(a=>a.start.slice(0,10)===t&&a.role==='Primary'&&!['Canceled','Rescheduled'].includes(a.status)).sort(byTime);
     const owed=S.patients.reduce((s,p)=>s+Math.max(0,balance(p.id)),0);const first=S.patients.length===0;
     return `<h1>${prettyDay(t)}</h1>${first?`<div class="msg good"><b>Welcome.</b> To get started, bring in your existing records, or add your first patient.<br><a class="btn go" href="#/import">Bring in my records</a><a class=btn href="#/patient?id=0">Add a patient</a></div>`:''}
-      <div class=card><b style="color:var(--brand);font-size:26px">Today</b>${rows.length?'<table>'+rows.map(a=>`<tr><td>${a.start.slice(11)}</td><td>${esc(pn(a.patient_id))}</td><td>${a.mode}</td><td>${a.status}</td></tr>`).join('')+'</table>':'<p>Nothing scheduled today.</p>'}
-      <a class="btn go" href="#/day?d=${t}">Open today</a></div>
-      <a class=btn href="#/month">Calendar</a><a class=btn href="#/sunday">Sunday</a><a class=btn href="#/billing">Billing</a><a class=btn href="#/patients">Patients</a>
-      <p>Total owed to you right now: <b>${money(owed)}</b></p>`},
+      ${rows.length?rows.map(a=>apptCard(a,t)).join(''):'<div class=card><p style="margin:0">Nothing scheduled today.</p></div>'}
+      <a class="btn go" href="#/day?d=${t}">Add an appointment</a>${owed>0?`<p>Total owed to you: <b>${money(owed)}</b></p>`:''}`},
   month(q){const m=q.m||today().slice(0,7);const [y,mo]=m.split('-').map(Number);
     const prev=mo>1?`${y}-${pad(mo-1)}`:`${y-1}-12`,nxt=mo<12?`${y}-${pad(mo+1)}`:`${y+1}-01`;
     const cnt={};S.appts.filter(a=>a.start.slice(0,7)===m&&a.role==='Primary'&&['Tentative','Confirmed','Arrived','In progress','Completed'].includes(a.status)).forEach(a=>cnt[a.start.slice(0,10)]=(cnt[a.start.slice(0,10)]||0)+1);
     const first=new Date(y,mo-1,1),start=addDays(first,-first.getDay());let rows='';
     for(let w=0;w<6;w++){const days=[];for(let i=0;i<7;i++)days.push(addDays(start,w*7+i));if(days[0].getMonth()!==mo-1&&days[0]>first)break;
       rows+='<tr>'+days.map(d=>d.getMonth()!==mo-1?'<td></td>':`<td><a href="#/day?d=${ymd(d)}"><b>${d.getDate()}</b></a><br>${cnt[ymd(d)]?cnt[ymd(d)]+' visits':''}</td>`).join('')+'</tr>'}
-    return `<h1>${MONTHS[mo-1]} ${y}</h1><a class=btn href="#/month?m=${prev}">&larr; Earlier</a><a class=btn href="#/month?m=${nxt}">Later &rarr;</a><a class="btn go" href="#/day?d=${today()}">Today</a><a class=btn href="#/week?d=${today()}">Week view</a>
+    return `<h1>${MONTHS[mo-1]} ${y}</h1><a class=btn href="#/month?m=${prev}">&larr; Earlier</a><a class=btn href="#/month?m=${nxt}">Later &rarr;</a><a class="btn go" href="#/day?d=${today()}">Today</a>
       <table class=cal><tr>${DAYS.map(d=>'<th>'+d.slice(0,3)+'</th>').join('')}</tr>${rows}</table><button class=noprint onclick="print()">Print this month</button>`},
   week(q){const d=pd(q.d||today()),s=addDays(d,-d.getDay());let out='';
     for(let i=0;i<7;i++){const x=addDays(s,i),k=ymd(x),items=S.appts.filter(a=>a.start.slice(0,10)===k).sort(byTime);
@@ -339,7 +378,8 @@ const pages={
     return `<h1>Week of ${ymd(s)}</h1><a class=btn href="#/week?d=${ymd(addDays(s,-7))}">&larr; Earlier</a><a class=btn href="#/week?d=${ymd(addDays(s,7))}">Later &rarr;</a><a class=btn href="#/month">Month</a>${out}<button class=noprint onclick="print()">Print this week</button>`},
   day(q){const d=q.d||today(),cards=S.appts.filter(a=>a.start.slice(0,10)===d).sort(byTime).map(a=>apptCard(a,d)).join('');
     const fw=freeWindows(d).map(w=>w.join(' to ')).join(', ')||'none';
-    return `<h1>${prettyDay(d)}</h1><a class=btn href="#/week?d=${d}">Week</a><a class=btn href="#/sunday?d=${d}">Sunday view</a>${fb('undo',{d},'Undo last change')}${cards||'<p>Nothing scheduled.</p>'}<p class=note>Open times (main appointments): ${fw}</p>${addForm(d)}<a class=btn href="#/collateral">Add collateral</a><button class=noprint onclick="print()">Print this day</button>`},
+    return `<h1>${prettyDay(d)}</h1>${cards||'<div class=card><p style="margin:0">Nothing scheduled.</p></div>'}${addForm(d)}<p class=note>Open times: ${fw}</p>
+      ${fb('undo',{d},'Undo last change')}<details class=inl><summary class=btn>More</summary><div class=opts><a class=btn href="#/week?d=${d}">Week view</a><a class=btn href="#/sunday?d=${d}">Sunday view</a><a class=btn href="#/collateral">Add collateral</a><button class=noprint onclick="print()">Print this day</button></div></details>`},
   sunday(q){const t=new Date();const nextSun=ymd(addDays(t,(7-t.getDay())%7));const d=q.d||nextSun;
     const v=sundayView(d,d===today()?pad(t.getHours())+':'+pad(t.getMinutes()):'00:00');
     const sec=(title,rows,empty='None')=>`<h2>${title}</h2>${rows.map(a=>apptCard(a,d)).join('')||'<p>'+empty+'</p>'}`;
@@ -348,13 +388,14 @@ const pages={
       <h2>Open times</h2><p>${v.free.map(w=>w.join(' to ')).join('<br>')||'No open times.'}</p>${sec('Waiting to be rescheduled',v.awaiting_resched)}${sec('Not seen: may need a teletherapy offer',v.awaiting_tele)}<a class=btn href="#/day?d=${d}">Add an appointment</a>`},
   patients(){const rows=S.patients.filter(p=>p.active).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<tr><td><a href="#/patient?id=${p.id}">${esc(p.name)}</a></td><td>${money(rateFor(p.id))}${p.rate_cents==null?'':' (special)'}</td><td>${money(balance(p.id))}</td></tr>`).join('');
     const prac=S.patients.some(p=>p.practice);
-    return `<h1>Patients</h1><a class="btn go" href="#/patient?id=0">Add a patient</a><a class=btn href="#/import">Import from files</a>${prac?fb('sample',{},'Fill with a sample month (fake)','go')+fb('rmpractice',{},'Remove practice patients and their records','stop','Remove all practice patients and everything recorded for them?'):fb('addpractice',{},'Add practice patients (fake)')}
-      <table><tr><th>Name</th><th>Session fee</th><th>Owes now</th></tr>${rows}</table>
-      <h2>Standard fee</h2><form data-act=rate><input name=rate value="${S.settings.default_rate_cents/100}" inputmode=decimal> dollars <button>Save</button></form><p class=note>Changing a fee never changes an invoice already issued.</p>`},
+    return `<h1>Patients</h1><a class="btn go" href="#/patient?id=0">Add a patient</a><a class=btn href="#/import">Import from files</a>
+      <table><tr><th>Name</th><th>Session fee</th><th>Owes now</th></tr>${rows||'<tr><td colspan=3>No patients yet.</td></tr>'}</table>
+      <details class=adv><summary>Settings and practice mode (for your helper)</summary><h2>Standard fee</h2><form data-act=rate><input name=rate value="${S.settings.default_rate_cents/100}" inputmode=decimal> dollars <button>Save</button></form><p class=note>Changing a fee never changes an invoice already issued.</p>
+      <h2>Practice mode</h2><p class=note>Fake patients for trying things out.</p>${prac?fb('sample',{},'Fill with a sample month (fake)','go')+fb('rmpractice',{},'Remove practice patients and their records','stop','Remove all practice patients and everything recorded for them?'):fb('addpractice',{},'Add practice patients (fake)')}</details>`},
   patient(q){const pid=+q.id,r=pid?P(pid):null,g=(f,dv='')=>r&&r[f]!=null?r[f]:dv;
-    const form=`<form data-act=psave>${hid({id:pid})}Name<br><input name=name value="${esc(g('name'))}"><br>Phone (optional)<br><input name=phone value="${esc(g('phone'))}" inputmode=tel><br>Special fee in dollars (empty = standard)<br><input name=rate value="${r&&r.rate_cents!=null?r.rate_cents/100:''}" inputmode=decimal><br>
-      Preferred place<br>${sel('pref_mode',['In person','Teletherapy'],g('pref_mode','In person'))}<br>Willing to switch to teletherapy<br>${sel('tele_ok',['Unknown','Yes','No'],g('tele_ok','Unknown'))}<br>Times that work (short note)<br><input name=availability value="${esc(g('availability'))}" size=30><br>
-      OK to contact by text/phone about scheduling?<br>${sel('consent',['Not recorded','Yes','No'],g('consent','Not recorded'))}<br><p class=note>Keep this to scheduling and billing facts only. No clinical details.</p><button class=go>Save</button></form>`;
+    const form=`<form data-act=psave>${hid({id:pid})}Name<br><input name=name value="${esc(g('name'))}" style="width:100%"><br>Phone (optional)<br><input name=phone value="${esc(g('phone'))}" inputmode=tel><br>Special fee in dollars (empty = usual fee)<br><input name=rate value="${r&&r.rate_cents!=null?r.rate_cents/100:''}" inputmode=decimal><br>
+      <details class=inl><summary class=btn>More about this patient (optional)</summary><br>Preferred place<br>${sel('pref_mode',['In person','Teletherapy'],g('pref_mode','In person'))}<br>Willing to switch to teletherapy<br>${sel('tele_ok',['Unknown','Yes','No'],g('tele_ok','Unknown'))}<br>Times that work (short note)<br><input name=availability value="${esc(g('availability'))}" size=30><br>
+      OK to contact by text/phone about scheduling?<br>${sel('consent',['Not recorded','Yes','No'],g('consent','Not recorded'))}<br><p class=note>Keep this to scheduling and billing facts only. No clinical details.</p></details><br><button class=go>Save</button></form>`;
     let hist='';if(r){const inv=S.invoices.filter(i=>i.patient_id===pid).sort((a,b)=>b.period.localeCompare(a.period)).map(i=>`<tr><td>${i.period}</td><td>${i.approved?'Approved':'Draft'}</td><td>${money(invoiceTotal(i.id))}</td><td><a href="#/invoice?id=${i.id}">Open</a></td></tr>`).join('');
       const pay=S.payments.filter(x=>x.patient_id===pid).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${x.date}</td><td>${money(x.amount_cents)}</td><td>${x.method}</td></tr>`).join('');
       hist=`<h2>Billing history</h2><p>Owes now: <b>${money(balance(pid))}</b></p><table><tr><th>Month</th><th>State</th><th>Total</th><th></th></tr>${inv}</table><h3>Payments</h3><table><tr><th>Date</th><th>Amount</th><th>How</th></tr>${pay}</table>`;
@@ -371,8 +412,8 @@ const pages={
     const paid=S.payments.filter(x=>x.date.slice(0,7)===m).reduce((s,x)=>s+x.amount_cents,0);
     const done=S.appts.filter(a=>a.status==='Completed'&&a.start.slice(0,7)===m).length,col=S.collaterals.filter(c=>c.approved&&c.date.slice(0,7)===m).length;
     const [y,mo]=m.split('-').map(Number),prev=mo>1?`${y}-${pad(mo-1)}`:`${y-1}-12`,nxt=mo<12?`${y}-${pad(mo+1)}`:`${y+1}-01`;
-    return `<h1>Billing for ${m}</h1><a class=btn href="#/billing?m=${prev}">&larr;</a><a class=btn href="#/billing?m=${nxt}">&rarr;</a>${fb('gen',{m},"Prepare this month's invoices",'go')}
-      <div class=card>Billed: <b>${money(billed)}</b> &nbsp; Collected this month: <b>${money(paid)}</b> &nbsp; Sessions done: <b>${done}</b> &nbsp; Collaterals: <b>${col}</b> &nbsp; Patients owing: <b>${unpaid}</b></div>
+    return `<h1>Billing for ${MONTHS[mo-1]} ${y}</h1><a class=btn href="#/billing?m=${prev}">&larr; Earlier</a><a class=btn href="#/billing?m=${nxt}">Later &rarr;</a>${fb('gen',{m},"Prepare this month's invoices",'go')}
+      <div class=card>Billed: <b>${money(billed)}</b> &nbsp;&nbsp; Collected: <b>${money(paid)}</b> &nbsp;&nbsp; Patients owing: <b>${unpaid}</b></div>
       <table><tr><th>Patient</th><th>This month</th><th>Owes now</th><th></th></tr>${rows}</table>
       <h2>Record a payment</h2><form data-act=pay>${patientSel()}<br>Amount in dollars<br><input name=amount inputmode=decimal><br>Date<br><input type=date name=date value="${today()}"><br>How paid<br>${sel('method',['Check','Money order','Zelle','Venmo','Cash'])}<br><button class=go>Record payment</button></form>
       <p class=note>A payment reduces what the patient owes, oldest first. A payment larger than the balance shows as a credit.</p>`},
@@ -383,7 +424,7 @@ const pages={
     const act=i.approved?'':`<div class=noprint><form data-act=adj>${hid({id:iid})}Add a credit or charge: <input name=label placeholder="what for" size=18> <input name=amount placeholder="-50 or 50" size=8 inputmode=decimal><button>Add</button></form>${fb('apinv',{id:iid},'Approve this invoice','go')}<p class=note>Check it first. Nothing is sent anywhere. Print it or show it yourself.</p></div>`;
     return `<h1>Invoice ${i.approved?'':'(DRAFT)'}</h1><p><b>${esc(pn(i.patient_id))}</b><br>Period: ${i.period} &nbsp; Issued: ${i.issued||'not yet'}</p><table><tr><th>Date</th><th>Service</th><th>Charge</th><th class=noprint></th></tr>${body}</table>
       <p>This month: <b>${money(t)}</b><br>Previous balance: ${money(prev)}<br><b>Total due: ${money(t+prev)}</b></p>${pays.length?'<h3>Payments received this month</h3><table>'+pays.map(x=>`<tr><td>${x.date}</td><td>${money(x.amount_cents)}</td><td>${x.method}</td></tr>`).join('')+'</table>':''}${act}<button class=noprint onclick="print()">Print</button>`},
-  history(){return `<h1>History of changes</h1><table><tr><th>When</th><th>What</th><th>Who</th></tr>${history().map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`},
+  history(){return `<h1>History of changes</h1><table><tr><th>When</th><th>What</th><th>Who</th></tr>${historyRows().map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`},
   draft(q){const a=A(+q.id),p=P(a.patient_id),first=p.name.split(' ')[0],t=q.t||'confirm',when=`${prettyDay(a.start)} at ${a.start.slice(11)}`;
     const nd=q.nd||'',nt=q.nt||'';
     const T={confirm:`Hello ${first}, this is to confirm your appointment on ${when}. Please let me know if you can attend.`,
@@ -683,9 +724,9 @@ async function render(){
 }
 const recoveryPage=()=>`<h1>Your recovery key</h1><div class="card" style="border:3px dashed var(--sun);text-align:center"><span class=big style="letter-spacing:2px">${esc(pendingRk)}</span></div><p>Print this page and keep the paper somewhere safe, away from the computer. If you ever forget your password, this key opens your data. <b>Without the password and this key, nobody can open your data.</b></p><button onclick="print()">Print</button><button class=go data-rkdone>I have saved it. Continue</button>`;
 function renderFront(msg=''){
-  const fl=msg?`<div class="msg bad">${esc(msg)}</div>`:'';
-  const head=`<div class=logo><svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><defs><linearGradient id="lgSf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f29b4b"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="#0f4c5c"/><path d="M8 40a24 24 0 0 1 48 0z" fill="url(#lgSf)"/><g stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M32 8v5M14 15l3.5 3.5M50 15l-3.5 3.5M6 31h5M53 31h5"/></g><path d="M6 42h52M12 48h40M20 54h24" stroke="#bfe3e0" stroke-width="3" stroke-linecap="round"/></svg></div><div class=name>New Horizons</div><div class=tag>Practice Assistant</div>`;
-  const helper=`<details class=adv><summary>Setting up a new computer? (for your helper)</summary><h2>Restore from a backup file</h2><form data-front=adopt>Backup file<br><input type=file id=af accept=".pav"><br>Its password or recovery key<br><input type=password name=secret><br><button>Restore my data</button></form><h2>Connect to your cloud copy</h2>${connectForm('data-front=connect')}</details>`;
+  const fl=(msg?`<div class="msg bad">${esc(msg)}</div>`:'')+(window._linkMsg?`<div class="msg ${/did not work/.test(window._linkMsg)?'bad':'good'}">${esc(window._linkMsg)}</div>`:'');
+  const head=`<div class=logo><svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><defs><linearGradient id="lgSf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f29b4b"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="#0f4c5c"/><path d="M8 40a24 24 0 0 1 48 0z" fill="url(#lgSf)"/><g stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M32 8v5M14 15l3.5 3.5M50 15l-3.5 3.5M6 31h5M53 31h5"/></g><path d="M6 42h52M12 48h40M20 54h24" stroke="#bfe3e0" stroke-width="3" stroke-linecap="round"/></svg></div><div class=name>New Horizons</div><div class=tag>Practice Management</div>`;
+  const helper=`<details class=adv><summary>Setting up a new computer? (for your helper)</summary><h2>Restore from a backup file</h2><form data-front=adopt>Backup file<br><input type=file id=af accept=".pav"><br>Its password or recovery key<br><input type=password name=secret><br><button>Restore my data</button></form><h2>Connect to your cloud copy</h2>${connectForm('data-front=connect')}<h2>Make a setup link for someone else</h2><p class=note>Make this on the published web address, not on a local copy. The link contains the access code, so send it only privately (a text message or email to the person). Opening it connects their device and asks them only for a password.</p><form data-front=mklink>GitHub user name<br><input name=owner autocapitalize=none><br>Data folder name<br><input name=repo value="practice-data" autocapitalize=none><br>Access code (token)<br><input type=password name=token><br><button class=go>Make the link</button></form><input id=mklinkout readonly style="width:100%" onclick="this.select()" placeholder="The link appears here"></details>`;
   if(window._hasVault===false) $app.innerHTML=`<main class=auth>${head}${fl}<form data-front=setup class=main><h1 style="margin-top:0">Welcome</h1><p>Let's choose a password. You will type it each time you open the program. Write it down and keep it somewhere safe.</p>Password (8 or more characters)<br><input type=password name=pw autocomplete=new-password style="width:100%"><br>Type it again<br><input type=password name=pw2 autocomplete=new-password style="width:100%"><br><button class=go style="width:100%;margin-top:14px">Create my password</button></form>${helper}</main>`;
   else $app.innerHTML=`<main class=auth>${head}${fl}<form data-front=login class=main><h1 style="margin-top:0">Welcome back</h1>Password<br><input type=password name=pw autofocus autocomplete=current-password style="width:100%"><br><button class=go style="width:100%;margin-top:14px">Open</button><p class=note>Forgot it? Type your recovery key instead.</p></form>${helper}</main>`;
 }
@@ -696,13 +737,14 @@ function resetIdle(){clearTimeout(idleT);idleT=setTimeout(lock,10*60*1000)}
 document.addEventListener('submit',async ev=>{
   const form=ev.target;ev.preventDefault();
   if(form.dataset.front){const f=F(new FormData(form));
+    if(form.dataset.front==='mklink'){if(!f.owner.trim()||!f.repo.trim()||!f.token.trim()){document.getElementById('mklinkout').value='Fill in all three boxes first.';return}const j=btoa(JSON.stringify({o:f.owner.trim(),r:f.repo.trim(),t:f.token.trim()})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');const o=document.getElementById('mklinkout');o.value=location.origin+location.pathname+'#setup='+j;o.select();return}
     if(Date.now()<lockedUntil)return renderFront('Too many tries. Wait a minute.');
     try{
       if(form.dataset.front==='connect'){SY.cfg={owner:f.owner.trim(),repo:f.repo.trim(),token:f.token.trim(),sha:null,api:window.PA_API};
         const r=await remoteGet();if(!r){SY.cfg=null;return renderFront('Nothing was found in that cloud folder.')}
         await kvSet('cur',r.text);try{localStorage.setItem('pa_cur',r.text)}catch(e){}SY.cfg.sha=r.sha;saveCfg();setDirty(false);window._hasVault=true;return renderFront('Connected. Type your password to open your data.')}
       if(form.dataset.front==='setup'){if(f.pw.length<8||f.pw!==f.pw2)return renderFront('Passwords must match and have 8 or more characters.');
-        pendingRk=await vCreate(f.pw);S=newState();window._hasVault=true;scheduleSave();await saveChain;location.hash='#/recovery';render();resetIdle();return}
+        pendingRk=await vCreate(f.pw);S=newState();window._hasVault=true;scheduleSave();await saveChain;location.hash='#/recovery';render();resetIdle();startSync();return}
       if(form.dataset.front==='login'){const blob=JSON.parse(await loadBlob());await vUnlock(f.pw,blob);let st;try{st=await vDecode(blob_text(blob))}catch(e){const prev=await kvGet('prev');st=await vDecode(prev)}
         mustChange=!(await vCheckPw(f.pw));fails=0;S=st;pending=null;location.hash='#/';render();resetIdle();startSync();return}
       if(form.dataset.front==='adopt'){const file=document.getElementById('af').files[0];if(!file)return renderFront('Choose the backup file first.');const text=await file.text();const blob=JSON.parse(text);
@@ -750,10 +792,21 @@ async function runTests(){
   S=null;V.dek=null;V.hdr=null;return out;
 }
 
+// ================= setup link: #setup=... carries the cloud connection (the part after # is never sent to any server) =================
+async function applySetupLink(){
+  const m=location.hash.match(/^#setup=([A-Za-z0-9_-]+)/);if(!m)return;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}
+  if(await loadBlob())return;
+  try{const j=JSON.parse(td.decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+    SY.cfg={owner:String(j.o),repo:String(j.r),token:String(j.t),sha:null,api:window.PA_API};
+    const t=await gh('GET','');if(!t.ok)throw 0;const r=await remoteGet();
+    if(r){await kvSet('cur',r.text);try{localStorage.setItem('pa_cur',r.text)}catch(e){}SY.cfg.sha=r.sha;setDirty(false)}
+    saveCfg();window._linkMsg=r?'Connected to your saved information. Type your password to open it.':'Your private online folder is connected. Now choose a password.'}
+  catch(e){SY.cfg=null;try{localStorage.removeItem('pa_sync')}catch(x){}window._linkMsg='That setup link did not work. Ask your helper for a new one.'}}
 // ================= start =================
 (async()=>{
   if(location.hash==='#selftest'){const r=await runTests();window.TEST_RESULT=r;$app.innerHTML='<main><h1>Self test</h1>'+r.map(x=>`<p>${x[1]?'PASS':'<b class=warn>FAIL</b>'} ${esc(x[0])} ${esc(x[2]||'')}</p>`).join('')+`<h2>${r.filter(x=>x[1]).length} of ${r.length} passed</h2></main>`;return}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-  loadCfg();window._hasVault=!!(await loadBlob());render();
+  loadCfg();await applySetupLink();window._hasVault=!!(await loadBlob());render();
 })();
 </script></body></html>
